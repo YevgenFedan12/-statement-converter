@@ -5,8 +5,8 @@
   "goal_net_profit_usd": 50000,
   "budget_cap_usd": 50,
   "spent_usd": 0,
-  "phase": "site live (free mode); waiting for payments (A2, A3)",
-  "owner_minutes_spent": 40,
+  "phase": "SELLING: site live with Stripe checkout + license worker; next: traffic (SEO, launch posts)",
+  "owner_minutes_spent": 60,
   "metrics": {
     "revenue_gross_usd": 0,
     "refunds_usd": 0,
@@ -22,8 +22,8 @@
   },
   "infrastructure": {
     "site": "LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)",
-    "payments": "Stripe LIVE: products, prices, 3 Payment Links (Managed Payments) created via API (ops/stripe_links.live.json); account under Stripe review; links NOT on site until license worker is live",
-    "license_worker": "rewritten for Stripe (checkout session id = license key), unit-tested; not deployed (A3)",
+    "payments": "Stripe LIVE: 3 Payment Links (Managed Payments) on the site since 2026-12-08 (ops/stripe_links.live.json); account under Stripe review",
+    "license_worker": "LIVE: https://statementlocal-license.yevgenfedan.workers.dev (verified: rejects bad keys, reads real live sessions; browser CORS OK)",
     "ci": "running on GitHub: build+tests pass",
     "scheduled_agent": "twice weekly (Mon/Thu 19:37 UTC), fires into the original Claude session that holds push access",
     "repo": "pushed 2026-12-08"
@@ -33,13 +33,13 @@
       "id": "E1",
       "name": "SEO guides: 19 high-intent pages",
       "metric": "Google impressions >= 1,000/week by day 45",
-      "status": "ready, not live"
+      "status": "live (guides published on the site)"
     },
     {
       "id": "E2",
       "name": "Pricing: $19/mo vs $99 lifetime launch deal",
       "metric": "first 10 orders split; switch default if lifetime > 70%",
-      "status": "waiting for payments"
+      "status": "live, waiting for first orders"
     },
     {
       "id": "E3",
@@ -55,8 +55,8 @@
     "Revenue figures in a public repo are public."
   ],
   "owner_actions_open": [
-    "A3",
-    "A4"
+    "A4 (optional)",
+    "A5"
   ],
   "repo": "https://github.com/YevgenFedan12/-statement-converter",
   "site_url": "https://yevgenfedan12.github.io/-statement-converter/",

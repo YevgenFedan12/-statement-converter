@@ -14,7 +14,7 @@ Chosen setup: Stripe **Managed Payments** (Stripe is merchant of record: handles
    and give it to Claude through the secure form Claude shows. Claude creates the live links and puts them on the site.
 4. Later, for sales sync: Developers → API keys → Create restricted key "statementlocal-readonly" with **Read** on Checkout Sessions, Subscriptions, Charges, Balance transactions. Add it as GitHub secret `STRIPE_KEY`: https://github.com/YevgenFedan12/-statement-converter/settings/secrets/actions/new
 
-## A3 — Cloudflare Worker (license checks) (≈7 min) — NEXT
+## A3 — Cloudflare Worker (license checks) — DONE 2026-12-08 (https://statementlocal-license.yevgenfedan.workers.dev, verified by Claude; ALLOWED_ORIGIN not set yet = CORS '*', optional)
 1. Stripe (live) → API keys → Create restricted key "statementlocal-worker" → Custom permissions → **Read** on: Checkout Sessions, Subscriptions, Payment Intents, Charges and Refunds. Create, copy `rk_live_...`.
 2. https://dash.cloudflare.com/sign-up (free) → Workers & Pages → Create → Create Worker → name `statementlocal-license` → Deploy.
 3. "Edit code" → delete everything → paste all of https://raw.githubusercontent.com/YevgenFedan12/-statement-converter/main/worker/license.js → Deploy.
