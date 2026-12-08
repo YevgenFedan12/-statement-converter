@@ -26,3 +26,19 @@ jobs:
     steps:
       - id: d
         uses: actions/deploy-pages@v4
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check live site
+        run: |
+          URL="${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}"
+          URL=$(echo "$URL" | tr 'A-Z' 'a-z')
+          for i in 1 2 3 4 5 6; do code=$(curl -s -o page.html -w '%{http_code}' "$URL/"); [ "$code" = 200 ] && break; sleep 20; done
+          echo "home: $code"; test "$code" = 200
+          grep -q "Bank statement PDF" page.html && echo "home: H1 ok"
+          grep -q 'type="module" src="js/app.js"' page.html && echo "home: app script ok"
+          for p in js/parser.js js/app.js vendor/pdf.min.mjs vendor/pdf.worker.min.mjs guides/ sitemap.xml robots.txt privacy.html; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$URL/$p"); echo "$p: $c"; test "$c" = 200
+          done
+          n=$(curl -s "$URL/sitemap.xml" | grep -o '<url>' | wc -l); echo "sitemap urls: $n"; test "$n" -ge 20
