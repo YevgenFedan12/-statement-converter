@@ -6,7 +6,7 @@
   "budget_cap_usd": 50,
   "spent_usd": 0,
   "phase": "site live (free mode); waiting for payments (A2, A3)",
-  "owner_minutes_spent": 12,
+  "owner_minutes_spent": 20,
   "metrics": {
     "revenue_gross_usd": 0,
     "refunds_usd": 0,
@@ -22,7 +22,7 @@
   },
   "infrastructure": {
     "site": "LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)",
-    "payments": "Stripe account created (Managed Payments chosen); live activation + products pending",
+    "payments": "Stripe sandbox: products, 3 prices, 3 Payment Links (Managed Payments, redirect with session_id) created via API; live mode pending account activation",
     "license_worker": "rewritten for Stripe (checkout session id = license key), unit-tested; not deployed (A3)",
     "ci": "running on GitHub: build+tests pass",
     "scheduled_agent": "twice weekly (Mon/Thu 19:37 UTC), fires into the original Claude session that holds push access",
