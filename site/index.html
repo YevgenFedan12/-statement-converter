@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Statement PDF to CSV &amp; Excel Converter — Private, In Your Browser | StatementLocal</title>
+<meta name="description" content="Convert PDF bank statements to CSV, Excel, QIF or OFX in seconds. Your statement never leaves your computer: conversion runs entirely in your browser. Free to try.">
+
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StatementLocal","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"19","priceCurrency":"USD","name":"Pro monthly"}]}</script>
+</head>
+<body>
+<header class="top"><a class="logo" href="/">Statement<b>Local</b></a><nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="guides/">Guides</a><a href="#faq">FAQ</a></nav></header>
+
+<main>
+<section class="hero">
+  <h1>Bank statement PDF → CSV &amp; Excel.<br><span>Without uploading it anywhere.</span></h1>
+  <p class="lead">Drop a PDF statement. StatementLocal finds every transaction and gives you a clean spreadsheet for Excel, Google Sheets, QuickBooks or Xero. The conversion runs on your own computer, so your account numbers never reach our servers. We don't have any.</p>
+
+  <label id="drop" class="drop">
+    <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
+    <strong>Drop PDF statements here</strong><span>or click to choose · text-based PDFs from online banking</span>
+  </label>
+  <p id="status" class="status" aria-live="polite"></p>
+  <p class="plan">Plan: <span id="plan"></span></p>
+</section>
+
+<section id="result" hidden>
+  <div class="bar">
+    <button data-export="csv" class="primary">Download CSV</button>
+    <button data-export="xlsx">Excel (.xlsx) <i>Pro</i></button>
+    <button data-export="qif">QIF <i>Pro</i></button>
+    <button data-export="ofx">OFX <i>Pro</i></button>
+  </div>
+  <div class="tablewrap"><table><thead><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<section id="how" class="cols">
+  <div><h3>1. Drop the PDF</h3><p>Download your statement from online banking and drop it in. Several files at once on Pro.</p></div>
+  <div><h3>2. Check the table</h3><p>Dates, descriptions, money in and out are detected automatically, including descriptions that wrap onto two lines. Fix any cell by clicking it.</p></div>
+  <div><h3>3. Export</h3><p>CSV for any spreadsheet, or Excel, QIF and OFX for QuickBooks, Xero, Quicken, YNAB and other accounting tools.</p></div>
+</section>
+
+<section class="privacy">
+  <h2>Why "local" matters</h2>
+  <p>Most converters ask you to upload a full bank statement to a server you know nothing about. StatementLocal is a static web page: the PDF is read with JavaScript inside your browser tab. You can open the page, switch off Wi-Fi, and it still converts. Bookkeepers and accountants can use it without sending client statements to another processor.</p>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <p id="pricing-reason" class="reason"></p>
+  <div class="cards">
+    <div class="card"><h3>Free</h3><p class="price">$0</p><ul><li>2 CSV exports a day</li><li>Up to 5 pages per statement</li><li>One file at a time</li></ul><a class="btn ghost" href="#drop">Start converting</a></div>
+    <div class="card hl"><h3>Pro</h3><p class="price">$19<small>/month</small></p><ul><li>Unlimited exports and pages</li><li>Batch convert many PDFs</li><li>Excel, QIF and OFX export</li><li>Cancel any time</li></ul><a class="btn" data-plan="monthly">Get Pro</a><p class="alt">or <a data-plan="yearly">$149/year</a> (save 35%)</p></div>
+    <div class="card"><h3>Lifetime</h3><p class="price">$99<small> once</small></p><ul><li>Everything in Pro, forever</li><li>Launch offer: first 200 buyers</li></ul><a class="btn ghost" data-plan="lifetime">Buy lifetime</a></div>
+  </div>
+  <div id="license-box" class="license" hidden>
+    <label>Already bought? Paste your license key: <input id="lic-key" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label>
+    <button id="lic-btn">Activate</button> <span id="lic-msg"></span>
+  </div>
+  <p class="small">For comparison, upload-based converters charge $15 to $60 a month.</p>
+</section>
+
+<section id="faq" class="faq">
+  <h2>FAQ</h2>
+  <details><summary>Is my bank statement uploaded?</summary><p>No. The page has no backend. The PDF is parsed in your browser and the result is generated on your device. The only network request during licensing is to check your license key.</p></details>
+  <details><summary>Which banks are supported?</summary><p>Any text-based PDF statement with a date and an amount on each transaction line. The parser handles US (MM/DD), UK/EU (DD/MM, "31 Jan 2026") and ISO dates, separate paid-in/paid-out columns, single signed amount columns, running balances and wrapped descriptions. If your statement doesn't convert well, email us a redacted copy.</p></details>
+  <details><summary>Does it work with scanned statements?</summary><p>Not yet. Scanned images have no text layer. Statements downloaded from online banking are almost always text-based and work.</p></details>
+  <details><summary>Can I import the result into QuickBooks or Xero?</summary><p>Yes. Use CSV for Xero and Google Sheets, or OFX/QIF for QuickBooks Desktop, Quicken and other tools that import bank files.</p></details>
+  <details><summary>How do refunds work?</summary><p>If it doesn't work on your statements, ask within 14 days for a full refund.</p></details>
+</section>
+</main>
+<footer><p>© 2026 StatementLocal · <a href="guides/">Guides</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p></footer>
+<script src="vendor/xlsx.full.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+name: uptime-and-metrics
+on:
+  schedule: [{ cron: "17 */6 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write, issues: write }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check site is up
+        run: |
+          URL="${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/")
+          echo "status=$code"
+          if [ "$code" != "200" ]; then gh issue create --title "Site down: HTTP $code" --body "Uptime check failed for $URL at $(date -u)" || true; exit 1; fi
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - name: Pull sales from Lemon Squeezy into ops/state.json
+        if: ${{ env.LS_API_KEY != '' }}
+        env: { LS_API_KEY: "${{ secrets.LS_API_KEY }}" }
+        run: node scripts/sync_sales.mjs && node scripts/dashboard.mjs
+      - name: Commit updated metrics
+        run: |
+          git config user.name "ops-bot"; git config user.email "ops-bot@users.noreply.github.com"
+          git add ops/ && git commit -m "ops: metrics sync $(date -u +%F)" && git push || echo "no changes"
