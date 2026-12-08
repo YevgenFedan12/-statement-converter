@@ -1,5 +1,5 @@
 # StatementLocal — dashboard
-_Generated 2026-12-08T09:06:01.823Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-08T09:08:13.444Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
@@ -18,11 +18,11 @@ _Generated 2026-12-08T09:06:01.823Z from ops/state.json. Numbers come only from 
 | Conversion | n/a (not measured yet) |
 | CAC | $0 (organic only) |
 | Run-rate projection at day 180 | $0 |
-| Owner time spent | 3 min |
+| Owner time spent | 4 min |
 | Last sales sync | n/a (not measured yet) |
 
 ## Infrastructure
-- site: deploy blocked: GitHub Pages not enabled (owner action A1b)
+- site: GitHub Pages enabled by owner 2026-12-08; deploying
 - payments: not connected
 - license_worker: not deployed
 - ci: running on GitHub: build+tests pass
@@ -41,4 +41,4 @@ _Generated 2026-12-08T09:06:01.823Z from ops/state.json. Numbers come only from 
 - Revenue figures in a public repo are public.
 
 ## Open owner actions
-A1b, A2, A3, A4 — see ops/OWNER_ACTIONS.md
+A2, A3, A4 — see ops/OWNER_ACTIONS.md

@@ -6,7 +6,7 @@
   "budget_cap_usd": 50,
   "spent_usd": 0,
   "phase": "code pushed; CI tests pass on GitHub; waiting for owner to enable GitHub Pages, then payments",
-  "owner_minutes_spent": 3,
+  "owner_minutes_spent": 4,
   "metrics": {
     "revenue_gross_usd": 0,
     "refunds_usd": 0,
@@ -21,7 +21,7 @@
     "synced_at": null
   },
   "infrastructure": {
-    "site": "deploy blocked: GitHub Pages not enabled (owner action A1b)",
+    "site": "GitHub Pages enabled by owner 2026-12-08; deploying",
     "payments": "not connected",
     "license_worker": "not deployed",
     "ci": "running on GitHub: build+tests pass",
@@ -55,7 +55,6 @@
     "Revenue figures in a public repo are public."
   ],
   "owner_actions_open": [
-    "A1b",
     "A2",
     "A3",
     "A4"

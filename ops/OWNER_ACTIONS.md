@@ -1,7 +1,7 @@
 # Owner actions (batched). Total time ≈ 35 min, cost $0 (optional domain ≈ $10)
 
 ## A1 — Create the GitHub repo — DONE 2026-12-08 (YevgenFedan12/-statement-converter), Claude app access granted
-## A1b — Enable GitHub Pages (1 min) — unblocks: public site
+## A1b — Enable GitHub Pages — DONE 2026-12-08
 1. https://github.com/YevgenFedan12/-statement-converter/settings/pages → Source: **GitHub Actions**. The daily workflow deploys automatically after that.
 
 ## A2 — Lemon Squeezy store (15 min, identity verification) — unblocks: payments
