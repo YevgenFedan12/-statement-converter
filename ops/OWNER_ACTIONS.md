@@ -8,7 +8,11 @@
 Chosen setup: Stripe **Managed Payments** (Stripe is merchant of record: handles sales tax/VAT, fraud, disputes; +3.5% fee).
 1. ✅ Account created, onboarding done.
 2. Activate live payments: Dashboard → "Activate payments" → identity verification + payout bank account. (Only you can do this.)
-3. Give Claude API access **through the secure form Claude shows** (never in chat): first the sandbox secret key (test mode, no real money) so Claude creates the product, 3 prices and 3 Payment Links itself and tests the whole purchase flow; later a live *restricted* key.
+3. Owner prefers not to share API keys with Claude (declined 2026-12-08) — so the owner creates the links in the Dashboard:
+   Product catalogue → Add product "StatementLocal Pro" (tax category: Software as a service), prices $19/month and $149/year (USD, recurring); product "StatementLocal Lifetime", $99 one-time.
+   Payment Links → one per price; "After payment" → "Don't show confirmation page" → redirect to
+   `https://yevgenfedan12.github.io/-statement-converter/?session_id={CHECKOUT_SESSION_ID}`; enable Managed Payments if offered.
+   Send Claude the 3 links (https://buy.stripe.com/...) — they are public, not secret.
 4. Later, for sales sync: Developers → API keys → Create restricted key "statementlocal-readonly" with **Read** on Checkout Sessions, Subscriptions, Charges, Balance transactions. Add it as GitHub secret `STRIPE_KEY`: https://github.com/YevgenFedan12/-statement-converter/settings/secrets/actions/new
 
 ## A3 — Cloudflare Worker (license checks) (5 min)
