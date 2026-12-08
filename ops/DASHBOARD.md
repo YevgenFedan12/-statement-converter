@@ -1,10 +1,10 @@
 # StatementLocal — dashboard
-_Generated 2026-12-08T09:08:13.444Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-08T09:11:29.137Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
 | Day | 0 of 180 (180 left) |
-| Phase | code pushed; CI tests pass on GitHub; waiting for owner to enable GitHub Pages, then payments |
+| Phase | site live (free mode); waiting for payments (A2, A3) |
 | Gross revenue (excl. tax) | $0 |
 | Refunds | $0 |
 | Payment fees (est.) | $0 |
@@ -22,11 +22,11 @@ _Generated 2026-12-08T09:08:13.444Z from ops/state.json. Numbers come only from 
 | Last sales sync | n/a (not measured yet) |
 
 ## Infrastructure
-- site: GitHub Pages enabled by owner 2026-12-08; deploying
+- site: LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)
 - payments: not connected
 - license_worker: not deployed
 - ci: running on GitHub: build+tests pass
-- scheduled_agent: not created
+- scheduled_agent: twice weekly (Mon/Thu 19:37 UTC), fires into the original Claude session that holds push access
 - repo: pushed 2026-12-08
 
 ## Experiments

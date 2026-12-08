@@ -7,3 +7,4 @@
 - 2026-12-08 +7 guides (19 total), FAQ updated, launch drafts written. Spend: $0.
 - 2026-12-08 Repo created by owner; code pushed; CI build+tests pass on GitHub. Deploy failed: Pages not enabled. Added daily redeploy schedule.
 - 2026-12-08 Owner enabled GitHub Pages; redeploy triggered.
+- 2026-12-08 Site LIVE; added post-deploy smoke test (passes). First scheduled run failed: fresh sessions lack push access -> schedule moved into the main session that has it.
