@@ -1,8 +1,8 @@
 # Financial model — $50,000 net profit in 180 days
 
-Prices: Pro $19/mo, $149/yr, Lifetime $99 (launch, first 200). Merchant of record: Lemon Squeezy (≈5% + $0.50 per order; handles VAT/sales tax). Running cost: $0 (GitHub Pages, Cloudflare Worker free tier). Optional domain ≈ $10/yr from the $50 budget.
+Prices: Pro $19/mo, $149/yr, Lifetime $99 (launch, first 200). Merchant of record: Stripe Managed Payments (≈2.9% + $0.30 processing + 3.5% MoR fee ≈ 6.4% + $0.30 per order; Stripe handles VAT/sales tax). Running cost: $0 (GitHub Pages, Cloudflare Worker free tier). Optional domain ≈ $10/yr from the $50 budget.
 
-Average cash collected per customer inside the 180-day window (mix 50% monthly with ~4 months avg paid inside window = $76, 20% yearly $149, 30% lifetime $99) ≈ **$97 gross → ≈ $91 after fees**. Income tax depends on the owner's country/regime and is not included.
+Average cash collected per customer inside the 180-day window (mix 50% monthly with ~4 months avg paid inside window = $76, 20% yearly $149, 30% lifetime $99) ≈ **$97 gross → ≈ $90 after fees**. Income tax depends on the owner's country/regime and is not included.
 
 Customers needed for $50k net: **≈ 550**. At 1% visitor→paid conversion (typical for a freemium tool with high-intent search traffic), that needs **≈ 55,000 targeted visitors** in 180 days.
 

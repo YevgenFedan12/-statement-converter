@@ -15,9 +15,9 @@ jobs:
           echo "status=$code"
           if [ "$code" != "200" ]; then gh issue create --title "Site down: HTTP $code" --body "Uptime check failed for $URL at $(date -u)" || true; exit 1; fi
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
-      - name: Pull sales from Lemon Squeezy into ops/state.json
-        if: ${{ env.LS_API_KEY != '' }}
-        env: { LS_API_KEY: "${{ secrets.LS_API_KEY }}" }
+      - name: Pull sales from Stripe into ops/state.json
+        if: ${{ env.STRIPE_KEY != '' }}
+        env: { STRIPE_KEY: "${{ secrets.STRIPE_KEY }}" }
         run: node scripts/sync_sales.mjs && node scripts/dashboard.mjs
       - name: Commit updated metrics
         run: |

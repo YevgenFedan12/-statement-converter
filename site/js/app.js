@@ -8,8 +8,16 @@ const $ = s => document.querySelector(s);
 const state = { rows: [], name: 'statement' };
 
 // ---------- licensing ----------
+// License key = Stripe Checkout Session id (cs_live_...). Verified by worker/license.js.
 const LKEY = 'sl_license';
-function isPro() { try { const l = JSON.parse(localStorage.getItem(LKEY) || 'null'); return !!(l && l.valid && (!l.expires || Date.parse(l.expires) > Date.now())); } catch { return false; } }
+const RECHECK_MS = 3 * 864e5, GRACE_MS = 7 * 864e5;
+function lic() { try { return JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch { return null; } }
+function isPro() {
+  const l = lic();
+  if (!l || !l.valid) return false;
+  if (l.expires && Date.parse(l.expires) + GRACE_MS < Date.now()) return false;
+  return true;
+}
 function usageToday() { const k = 'sl_use_' + new Date().toISOString().slice(0, 10); return { k, n: +(localStorage.getItem(k) || 0) }; }
 function canExport() { return isPro() || usageToday().n < CONFIG.freeExportsPerDay; }
 function countExport() { if (!isPro()) { const u = usageToday(); localStorage.setItem(u.k, u.n + 1); } refreshPlan(); }
@@ -20,20 +28,39 @@ function refreshPlan() {
   else el.textContent = `Free — ${Math.max(0, CONFIG.freeExportsPerDay - usageToday().n)} of ${CONFIG.freeExportsPerDay} exports left today`;
 }
 
-async function activate(key) {
-  key = key.trim();
+async function verify(key) {
+  const r = await fetch(CONFIG.licenseVerifyUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ license_key: key }) });
+  return r.json();
+}
+
+async function activate(key, fromCheckout) {
+  key = (key || '').trim();
   const msg = $('#lic-msg');
   if (!key) return;
+  if (!CONFIG.licenseVerifyUrl) { msg.textContent = 'Licensing is not live yet.'; return; }
   msg.textContent = 'Checking…';
-  if (CONFIG.licenseVerifyUrl) {
-    try {
-      const r = await fetch(CONFIG.licenseVerifyUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ license_key: key }) });
-      const j = await r.json();
-      if (j.valid) { localStorage.setItem(LKEY, JSON.stringify({ key, valid: true, expires: j.expires || null, checked: Date.now() })); msg.textContent = 'Activated. Thank you!'; refreshPlan(); return; }
-      msg.textContent = j.error || 'That key is not valid.'; return;
-    } catch { msg.textContent = 'Could not reach the license server. Try again in a minute.'; return; }
-  }
-  msg.textContent = 'Licensing is not live yet.';
+  try {
+    const j = await verify(key);
+    if (j.valid) {
+      localStorage.setItem(LKEY, JSON.stringify({ key, valid: true, plan: j.plan, expires: j.expires || null, checked: Date.now() }));
+      msg.textContent = fromCheckout
+        ? `Thank you! Pro is active in this browser. Save your license key to use Pro on another device: ${key}`
+        : 'Activated. Thank you!';
+      refreshPlan();
+    } else msg.textContent = j.error || 'That key is not valid.';
+  } catch { msg.textContent = 'Could not reach the license server. Try again in a minute.'; }
+}
+
+// Re-check subscriptions every few days; keep working offline within the grace period.
+async function recheck() {
+  const l = lic();
+  if (!l || !l.valid || !CONFIG.licenseVerifyUrl || Date.now() - (l.checked || 0) < RECHECK_MS) return;
+  try {
+    const j = await verify(l.key);
+    if (j.valid) localStorage.setItem(LKEY, JSON.stringify({ ...l, plan: j.plan, expires: j.expires || null, checked: Date.now() }));
+    else if (j.error) localStorage.setItem(LKEY, JSON.stringify({ ...l, valid: false, checked: Date.now() }));
+  } catch { /* offline: keep current state */ }
+  refreshPlan();
 }
 
 // ---------- PDF extraction (local only) ----------
@@ -116,13 +143,14 @@ function openPricing(reason) {
   $('#pricing').scrollIntoView({ behavior: 'smooth' });
 }
 
+function fromCheckoutParam() { return new URLSearchParams(location.search).has('session_id'); }
 function wireCheckout() {
   const live = Object.values(CONFIG.checkout).some(Boolean);
   document.querySelectorAll('[data-plan]').forEach(a => {
     const url = CONFIG.checkout[a.dataset.plan];
     if (url) a.href = url; else { a.removeAttribute('href'); a.textContent = 'Opening soon'; a.classList.add('disabled'); }
   });
-  $('#license-box').hidden = !live;
+  if (!fromCheckoutParam()) $('#license-box').hidden = !live;
 }
 
 // ---------- wire up ----------
@@ -134,6 +162,11 @@ $('#file').addEventListener('change', ev => handleFiles(ev.target.files));
 document.querySelectorAll('[data-export]').forEach(b => b.addEventListener('click', () => exportAs(b.dataset.export)));
 $('#lic-btn').addEventListener('click', () => activate($('#lic-key').value));
 const params = new URLSearchParams(location.search);
-if (params.get('license_key')) { $('#lic-key').value = params.get('license_key'); activate(params.get('license_key')); }
-wireCheckout(); refreshPlan();
+const fromCheckout = params.get('session_id') || params.get('license_key');
+if (fromCheckout) {
+  $('#license-box').hidden = false; $('#lic-key').value = fromCheckout;
+  history.replaceState(null, '', location.pathname);
+  activate(fromCheckout, true).then(() => $('#pricing').scrollIntoView());
+}
+wireCheckout(); refreshPlan(); recheck();
 window.__sl = { state, handleFiles };

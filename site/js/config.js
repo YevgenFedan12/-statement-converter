@@ -1,13 +1,13 @@
 // Business configuration. Filled in once the owner connects payments (see ops/OWNER_ACTIONS.md).
 export const CONFIG = {
   brand: 'StatementLocal',
-  // Lemon Squeezy (or Gumroad) checkout links. Empty = "coming soon" waitlist mode.
+  // Stripe Payment Links (Managed Payments). After payment each redirects to <site>/?session_id={CHECKOUT_SESSION_ID}. Empty = "coming soon" waitlist mode.
   checkout: {
     monthly: '',   // $19 / month
     yearly: '',    // $149 / year
     lifetime: '',  // $99 one-time launch deal (first 200 buyers)
   },
-  // Cloudflare Worker that proxies Lemon Squeezy license validation (worker/license.js).
+  // Cloudflare Worker that verifies purchases with Stripe (worker/license.js).
   licenseVerifyUrl: '',
   // Free tier
   freeExportsPerDay: 2,
