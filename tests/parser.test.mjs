@@ -9,8 +9,10 @@ async function extract(file){
   return pages;
 }
 let fail=0;
-for (const s of ['us','uk','iso','card','eu','trail']){
-  const f=`tests/fixture_${s}.pdf`; const exp=JSON.parse(fs.readFileSync(f.replace('.pdf','.json')));
+const cases=['us','uk','iso','card','eu','trail'].map(s=>[s,`tests/fixture_${s}.pdf`,`tests/fixture_${s}.json`]);
+cases.push(['sample','site/sample/sample-statement.pdf','tests/sample_expected.json']);
+for (const [s,f,ef] of cases){
+  const exp=JSON.parse(fs.readFileSync(ef));
   const {rows,meta}=parseStatement(await extract(f),{year:2026});
   let ok=0; const errs=[];
   exp.forEach((e,i)=>{const r=rows[i]; if(r&&r.date===e.date&&Math.abs(r.amount-e.amount)<.005&&r.description===e.description&&(e.balance==null ? true : Math.abs((r.balance??NaN)-e.balance)<.005)) ok++; else if(errs.length<3) errs.push({e,r});});

@@ -39,7 +39,7 @@ jobs:
           echo "home: $code"; test "$code" = 200
           grep -q "Bank statement PDF" page.html && echo "home: H1 ok"
           grep -q 'type="module" src="js/app.js"' page.html && echo "home: app script ok"
-          for p in js/parser.js js/app.js vendor/pdf.min.mjs vendor/pdf.worker.min.mjs guides/ sitemap.xml robots.txt privacy.html; do
+          for p in js/parser.js js/app.js vendor/pdf.min.mjs vendor/pdf.worker.min.mjs guides/ sitemap.xml robots.txt privacy.html sample/sample-statement.pdf; do
             c=$(curl -s -o /dev/null -w '%{http_code}' "$URL/$p"); echo "$p: $c"; test "$c" = 200
           done
           n=$(curl -s "$URL/sitemap.xml" | grep -o '<url>' | wc -l); echo "sitemap urls: $n"; test "$n" -ge 20

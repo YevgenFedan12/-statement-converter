@@ -2,7 +2,8 @@ import * as pdfjs from '../vendor/pdf.min.mjs';
 import { parseStatement, toCSV, toQIF, toOFX } from './parser.js';
 import { CONFIG } from './config.js';
 
-pdfjs.GlobalWorkerOptions.workerSrc = new URL('../vendor/pdf.worker.min.mjs', import.meta.url).href;
+// Start the PDF worker at page load (not on first file), so conversion keeps working if the network goes away.
+pdfjs.GlobalWorkerOptions.workerPort = new Worker(new URL('../vendor/pdf.worker.min.mjs', import.meta.url), { type: 'module' });
 
 const $ = s => document.querySelector(s);
 const state = { rows: [], name: 'statement' };
@@ -107,7 +108,7 @@ function render() {
   rows.forEach((r, i) => {
     const tr = document.createElement('tr');
     for (const k of ['date', 'description', 'amount', 'balance']) {
-      const td = document.createElement('td'); td.contentEditable = 'true'; td.textContent = r[k] ?? '';
+      const td = document.createElement('td'); td.contentEditable = 'true'; td.textContent = (k === 'amount' || k === 'balance') && typeof r[k] === 'number' ? r[k].toFixed(2) : (r[k] ?? '');
       if (k === 'amount' || k === 'balance') td.className = 'num' + (k === 'amount' && r.amount < 0 ? ' neg' : '');
       td.addEventListener('blur', () => { const v = td.textContent.trim(); r[k] = (k === 'amount' || k === 'balance') ? (v === '' ? null : Number(v.replace(/,/g, ''))) : v; if (k === 'amount') { r.debit = r.amount < 0 ? -r.amount : null; r.credit = r.amount > 0 ? r.amount : null; } });
       tr.appendChild(td);
@@ -159,6 +160,11 @@ const drop = $('#drop');
 ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
 drop.addEventListener('drop', ev => handleFiles(ev.dataTransfer.files));
 $('#file').addEventListener('change', ev => handleFiles(ev.target.files));
+$('#sample').addEventListener('click', async () => {
+  status('Loading the sample statement…');
+  try { const blob = await (await fetch('sample/sample-statement.pdf')).blob(); handleFiles([new File([blob], 'sample-statement.pdf', { type: 'application/pdf' })]); }
+  catch { status('Could not load the sample. Please try again.', true); }
+});
 document.querySelectorAll('[data-export]').forEach(b => b.addEventListener('click', () => exportAs(b.dataset.export)));
 $('#lic-btn').addEventListener('click', () => activate($('#lic-key').value));
 const params = new URLSearchParams(location.search);

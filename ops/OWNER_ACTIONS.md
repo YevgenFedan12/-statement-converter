@@ -21,8 +21,16 @@ Chosen setup: Stripe **Managed Payments** (Stripe is merchant of record: handles
 4. Worker → Settings → Variables and Secrets → Add: type **Secret**, name `STRIPE_KEY`, value = key from step 1. Add: type **Text**, name `ALLOWED_ORIGIN`, value `https://yevgenfedan12.github.io`. Deploy.
 5. Send Claude the worker URL (https://statementlocal-license.<you>.workers.dev). Claude then puts the payment links on the site.
 
-## A4 — Optional, recommended: domain (5 min, ≈ $10/yr) — unblocks: better SEO
-Buy e.g. statementlocal.com at Cloudflare Registrar (at cost). Tell Claude the domain; Claude adds the CNAME file and DNS instructions.
+## A4 — Domain (5 min, ≈ $10.50/yr, needs owner OK) — RECOMMENDED BEFORE LAUNCH POSTS
+Cloudflare → Domain Registration → Register Domains → `statementlocal` (.com preferred) → buy 1 year. Tell Claude the domain.
+Unblocks: URL without the owner's name, better SEO, free support@ mailbox (Cloudflare Email Routing), Search Console on the final address.
+Then: one Cloudflare API token limited to that zone (DNS + Email Routing), entered via the secure form — Claude does the rest.
 
-## A5 — Later: launch posts (10 min, once) 
-Show HN / Product Hunt / Reddit need a real person's account; Claude prepares the exact text in ops/launch/. You click "post". Optional.
+## A5 — Launch posts (≈1 h total over 2 weeks) — kit ready in ops/launch/LAUNCH_KIT.md
+Owner posts from own accounts (HN, Reddit, Indie Hackers, Product Hunt, AlternativeTo). Claude prepares texts, media and reply notes.
+
+## A6 — Google Search Console (5 min, $0) — after A4
+Add property for the final domain; send Claude the verification value (public); Claude adds it, owner clicks Verify; Claude submits the sitemap.
+
+## A7 — Cloudflare Web Analytics (2 min, $0)
+Cloudflare → Analytics & Logs → Web Analytics → Add a site → hostname → copy the token from the JS snippet (public) → send to Claude.

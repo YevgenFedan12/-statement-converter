@@ -49,3 +49,7 @@ section{margin:56px 0}
 footer{max-width:1040px;margin:40px auto;padding:20px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
 article{max-width:760px}article h1{font-size:34px}
 .cta{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:18px;margin:24px 0}
+.sample{font-size:14px;color:var(--muted);margin:0}
+button.link{background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;cursor:pointer;font:inherit}
+#result{margin-top:12px}
+.hero{margin-bottom:0}

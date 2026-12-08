@@ -46,6 +46,12 @@
       "name": "Free tier: 2 exports/day, 5 pages",
       "metric": "free->paid conversion >= 2% of activated users",
       "status": "waiting for analytics"
+    },
+    {
+      "id": "E4",
+      "name": "Launch posts: HN, r/SideProject, Indie Hackers, PH, directories",
+      "metric": "visitors, sample-button clicks, first orders within 14 days of first post",
+      "status": "kit ready, waiting for owner (A5)"
     }
   ],
   "risks": [
@@ -55,10 +61,17 @@
     "Revenue figures in a public repo are public."
   ],
   "owner_actions_open": [
-    "A4 (optional)",
-    "A5"
+    "A4 domain (recommended before launch)",
+    "A5 launch posts",
+    "A6 Search Console",
+    "A7 analytics token"
   ],
   "repo": "https://github.com/YevgenFedan12/-statement-converter",
   "site_url": "https://yevgenfedan12.github.io/-statement-converter/",
-  "paused": false
+  "paused": false,
+  "checkpoints": {
+    "day_30": "first real visitors and feedback from launch posts; parser works on their statements",
+    "day_60": "Google impressions growing; first sale",
+    "day_90": "no sales and flat impressions -> stop or pivot (Claude reports honestly)"
+  }
 }

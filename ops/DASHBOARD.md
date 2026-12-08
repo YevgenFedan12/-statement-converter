@@ -1,5 +1,5 @@
 # StatementLocal — dashboard
-_Generated 2026-12-08T14:26:58.982Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-08T14:43:52.503Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
@@ -33,6 +33,7 @@ _Generated 2026-12-08T14:26:58.982Z from ops/state.json. Numbers come only from 
 - E1 SEO guides: 19 high-intent pages — Google impressions >= 1,000/week by day 45 — **live (guides published on the site)**
 - E2 Pricing: $19/mo vs $99 lifetime launch deal — first 10 orders split; switch default if lifetime > 70% — **live, waiting for first orders**
 - E3 Free tier: 2 exports/day, 5 pages — free->paid conversion >= 2% of activated users — **waiting for analytics**
+- E4 Launch posts: HN, r/SideProject, Indie Hackers, PH, directories — visitors, sample-button clicks, first orders within 14 days of first post — **kit ready, waiting for owner (A5)**
 
 ## Risks
 - No traffic yet: SEO takes 2-4 months to rank a new domain; github.io subdomain ranks worse than an own domain.
@@ -41,4 +42,4 @@ _Generated 2026-12-08T14:26:58.982Z from ops/state.json. Numbers come only from 
 - Revenue figures in a public repo are public.
 
 ## Open owner actions
-A4 (optional), A5 — see ops/OWNER_ACTIONS.md
+A4 domain (recommended before launch), A5 launch posts, A6 Search Console, A7 analytics token — see ops/OWNER_ACTIONS.md

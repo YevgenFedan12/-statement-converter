@@ -6,7 +6,7 @@
 <title>Bank Statement PDF to CSV &amp; Excel Converter — Private, In Your Browser | StatementLocal</title>
 <meta name="description" content="Convert PDF bank statements to CSV, Excel, QIF or OFX in seconds. Your statement never leaves your computer: conversion runs entirely in your browser. Free to try.">
 
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css"><!--sl:head--><!--/sl:head-->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"StatementLocal","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Free"},{"@type":"Offer","price":"19","priceCurrency":"USD","name":"Pro monthly"}]}</script>
 </head>
 <body>
@@ -21,6 +21,7 @@
     <input id="file" type="file" accept="application/pdf,.pdf" multiple hidden>
     <strong>Drop PDF statements here</strong><span>or click to choose · text-based PDFs from online banking</span>
   </label>
+  <p class="sample">No statement handy? <button type="button" id="sample" class="link">Try a sample statement</button> (fictional data)</p>
   <p id="status" class="status" aria-live="polite"></p>
   <p class="plan">Plan: <span id="plan"></span></p>
 </section>
@@ -63,8 +64,8 @@
 
 <section id="faq" class="faq">
   <h2>FAQ</h2>
-  <details><summary>Is my bank statement uploaded?</summary><p>No. The page has no backend. The PDF is parsed in your browser and the result is generated on your device. The only network request during licensing is to check your license key.</p></details>
-  <details><summary>Which banks are supported?</summary><p>Any text-based PDF statement with a date and an amount on each transaction line. The parser handles US (MM/DD), UK (DD/MM, "31 Jan 2026"), European (31.01.2026 with 1.234,56 amounts) and ISO dates; separate paid-in/paid-out columns; single signed amount columns; running balances; wrapped descriptions; and credit card statements with two dates and CR-marked payments. If your statement doesn't convert well, email us a redacted copy.</p></details>
+  <details><summary>Is my bank statement uploaded?</summary><p>No. The page has no backend. The PDF is parsed in your browser and the result is generated on your device. Your PDF and its contents are never sent anywhere. If you activate Pro, your license key is checked with our license server.<!--sl:analytics--><!--/sl:analytics--></p></details>
+  <details><summary>Which banks are supported?</summary><p>Any text-based PDF statement with a date and an amount on each transaction line. The parser handles US (MM/DD), UK (DD/MM, "31 Jan 2026"), European (31.01.2026 with 1.234,56 amounts) and ISO dates; separate paid-in/paid-out columns; single signed amount columns; running balances; wrapped descriptions; and credit card statements with two dates and CR-marked payments. If your statement doesn't convert well, email <!--sl:support-->us<!--/sl:support--> a copy with the numbers redacted and we will add support.</p></details>
   <details><summary>Does it work with scanned statements?</summary><p>Not yet. Scanned images have no text layer. Statements downloaded from online banking are almost always text-based and work.</p></details>
   <details><summary>Can I import the result into QuickBooks or Xero?</summary><p>Yes. Use CSV for Xero and Google Sheets, or OFX/QIF for QuickBooks Desktop, Quicken and other tools that import bank files.</p></details>
   <details><summary>How do refunds work?</summary><p>If it doesn't work on your statements, ask within 14 days for a full refund.</p></details>
@@ -72,6 +73,6 @@
 </main>
 <footer><p>© 2026 StatementLocal · <a href="guides/">Guides</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p></footer>
 <script src="vendor/xlsx.full.min.js" defer></script>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js"></script><!--sl:body--><!--/sl:body-->
 </body>
 </html>

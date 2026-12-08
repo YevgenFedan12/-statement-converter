@@ -1,0 +1,176 @@
+[
+ {
+  "date": "2026-03-01",
+  "description": "RENT PAYMENT - OAK STREET PROPERTIES",
+  "amount": -1650.0,
+  "balance": 1492.55
+ },
+ {
+  "date": "2026-03-02",
+  "description": "WHOLE FOODS MARKET #10234",
+  "amount": -87.42,
+  "balance": 1405.13
+ },
+ {
+  "date": "2026-03-03",
+  "description": "SHELL OIL 57444128",
+  "amount": -45.1,
+  "balance": 1360.03
+ },
+ {
+  "date": "2026-03-03",
+  "description": "STARBUCKS STORE 12345",
+  "amount": -6.75,
+  "balance": 1353.28
+ },
+ {
+  "date": "2026-03-04",
+  "description": "ZELLE PAYMENT FROM JORDAN SMITH CONF# 8XK2QW71",
+  "amount": 60.0,
+  "balance": 1413.28
+ },
+ {
+  "date": "2026-03-05",
+  "description": "NETFLIX.COM",
+  "amount": -15.49,
+  "balance": 1397.79
+ },
+ {
+  "date": "2026-03-06",
+  "description": "AMAZON MKTPL*2K4LM81",
+  "amount": -34.99,
+  "balance": 1362.8
+ },
+ {
+  "date": "2026-03-07",
+  "description": "CITY WATER & POWER AUTOPAY ACCT 4471",
+  "amount": -92.31,
+  "balance": 1270.49
+ },
+ {
+  "date": "2026-03-09",
+  "description": "TRADER JOE'S #552",
+  "amount": -54.12,
+  "balance": 1216.37
+ },
+ {
+  "date": "2026-03-10",
+  "description": "ATM WITHDRAWAL 1ST AVE BRANCH",
+  "amount": -100.0,
+  "balance": 1116.37
+ },
+ {
+  "date": "2026-03-11",
+  "description": "UBER *TRIP HELP.UBER.COM",
+  "amount": -18.4,
+  "balance": 1097.97
+ },
+ {
+  "date": "2026-03-13",
+  "description": "CHECK #1042",
+  "amount": -250.0,
+  "balance": 847.97
+ },
+ {
+  "date": "2026-03-14",
+  "description": "VERIZON WIRELESS PAYMENT",
+  "amount": -75.0,
+  "balance": 772.97
+ },
+ {
+  "date": "2026-03-15",
+  "description": "DIRECT DEP ACME CORP PAYROLL PPD ID 9876543210",
+  "amount": 2450.0,
+  "balance": 3222.97
+ },
+ {
+  "date": "2026-03-16",
+  "description": "TRANSFER TO SAVINGS XXXX8812",
+  "amount": -300.0,
+  "balance": 2922.97
+ },
+ {
+  "date": "2026-03-17",
+  "description": "GEICO AUTO INSURANCE",
+  "amount": -128.5,
+  "balance": 2794.47
+ },
+ {
+  "date": "2026-03-18",
+  "description": "CVS/PHARMACY #0421",
+  "amount": -17.36,
+  "balance": 2777.11
+ },
+ {
+  "date": "2026-03-19",
+  "description": "SPOTIFY USA",
+  "amount": -11.99,
+  "balance": 2765.12
+ },
+ {
+  "date": "2026-03-20",
+  "description": "WHOLE FOODS MARKET #10234",
+  "amount": -63.18,
+  "balance": 2701.94
+ },
+ {
+  "date": "2026-03-21",
+  "description": "REFUND AMAZON MKTPL*7HG21",
+  "amount": 23.99,
+  "balance": 2725.93
+ },
+ {
+  "date": "2026-03-22",
+  "description": "PLANET FITNESS CLUB FEES",
+  "amount": -24.99,
+  "balance": 2700.94
+ },
+ {
+  "date": "2026-03-23",
+  "description": "SHELL OIL 57444128",
+  "amount": -41.85,
+  "balance": 2659.09
+ },
+ {
+  "date": "2026-03-24",
+  "description": "DOORDASH*THAI GARDEN",
+  "amount": -32.6,
+  "balance": 2626.49
+ },
+ {
+  "date": "2026-03-25",
+  "description": "HOME DEPOT #6612",
+  "amount": -146.27,
+  "balance": 2480.22
+ },
+ {
+  "date": "2026-03-27",
+  "description": "VENMO CASHOUT",
+  "amount": 85.0,
+  "balance": 2565.22
+ },
+ {
+  "date": "2026-03-28",
+  "description": "COMCAST INTERNET AUTOPAY ACCT 0091",
+  "amount": -79.99,
+  "balance": 2485.23
+ },
+ {
+  "date": "2026-03-29",
+  "description": "TRADER JOE'S #552",
+  "amount": -48.73,
+  "balance": 2436.5
+ },
+ {
+  "date": "2026-03-30",
+  "description": "DIRECT DEP ACME CORP PAYROLL PPD ID 9876543210",
+  "amount": 2450.0,
+  "balance": 4886.5
+ },
+ {
+  "date": "2026-03-31",
+  "description": "INTEREST PAYMENT",
+  "amount": 1.12,
+  "balance": 4887.62
+ }
+]

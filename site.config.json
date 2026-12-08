@@ -1,0 +1,6 @@
+{
+  "_comment": "Public, non-secret site settings injected into every page by scripts/build.mjs. Empty = feature off.",
+  "cfAnalyticsToken": "",
+  "googleSiteVerification": "",
+  "supportEmail": ""
+}

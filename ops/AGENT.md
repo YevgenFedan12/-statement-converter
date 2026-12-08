@@ -16,7 +16,8 @@ Rules: never invent metrics, reviews, testimonials or bank compatibility claims.
 - [x] Tool guides: YNAB, GnuCash, Wave, Zoho Books, FreshBooks, Numbers, EU statements.
 - [ ] More tool guides: Sage, Quicken (check current import rules first), Excel Power Query.
 - [ ] Country pages (Canada, Australia, India, EU) once number/date formats are covered by tests.
-- [ ] Privacy-friendly analytics (e.g. GoatCounter free) — needs owner signup → add to OWNER_ACTIONS when traffic exists.
-- [x] Launch drafts in ops/launch/drafts.md.
+- [x] Analytics/Search Console/support e-mail wiring: set values in site.config.json (public, non-secret), build injects them. Waiting for owner values (A6, A7).
+- [x] Launch kit: ops/launch/LAUNCH_KIT.md + media (screenshots, demo video) from the fictional sample statement.
+- [x] Sample statement button; offline conversion fixed (PDF worker starts at load) and covered by e2e.
 - [ ] Bookkeeper tier ($49/mo): saved column templates, batch merge, per-client naming.
 - [ ] Chrome extension wrapper for the same parser.
