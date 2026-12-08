@@ -46,3 +46,48 @@ def layout(path, style, n=45):
     c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
 for s in ("us","uk","iso"): layout(f"tests/fixture_{s}.pdf",s)
 print("ok")
+
+# --- Credit card: trans date + post date, single Amount column, payments/refunds marked CR (separate cell) ---
+def card(path, n=40):
+    c=canvas.Canvas(path,pagesize=letter); exp=[]; y=700
+    def header():
+        c.setFont("Helvetica",9); c.drawString(40,770,"Example Card Services - Credit Card Statement")
+        c.drawString(40,758,"Payment Due Date 04/25/2026   Minimum Payment Due $35.00")
+        c.setFont("Helvetica-Bold",9)
+        for x,t in [(40,"Trans Date"),(100,"Post Date"),(160,"Description")]: c.drawString(x,730,t)
+        c.drawRightString(520,730,"Amount"); c.setFont("Helvetica",9)
+    header()
+    for i in range(n):
+        d=random.choice(DESCS); day=1+i%28; mo=3
+        credit = random.random()<0.2
+        amt=round(random.uniform(2,300),2)
+        c.drawString(40,y,f"{mo:02d}/{day:02d}"); c.drawString(100,y,f"{mo:02d}/{min(day+1,28):02d}"); c.drawString(160,y,d)
+        c.drawRightString(520,y,f"{amt:,.2f}")
+        if credit: c.drawString(526,y,"CR")
+        exp.append({"date":f"2026-{mo:02d}-{day:02d}","description":d,"amount": amt if credit else -amt,"balance":None})
+        y-=14
+        if y<80: c.showPage(); y=700; header()
+    c.drawString(160,y-10,"Total fees charged this period"); c.drawRightString(520,y-10,"0.00")
+    c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
+
+# --- EU: DD.MM.YYYY dates, 1.234,56 amounts, single signed amount column + balance ---
+def eu(path, n=40):
+    c=canvas.Canvas(path,pagesize=letter); exp=[]; y=700; bal=12500.00
+    def f(v):
+        s=f"{abs(v):,.2f}".replace(",","X").replace(".",",").replace("X",".")
+        return ("-" if v<0 else "")+s
+    def header():
+        c.setFont("Helvetica-Bold",9)
+        for x,t in [(40,"Date"),(110,"Description")]: c.drawString(x,730,t)
+        c.drawRightString(470,730,"Amount"); c.drawRightString(560,730,"Balance"); c.setFont("Helvetica",9)
+    header()
+    for i in range(n):
+        d=random.choice(DESCS); day=1+i%28; mo=5
+        amt=round(random.uniform(5,2400),2)*(1 if random.random()<0.3 else -1); bal=round(bal+amt,2)
+        c.drawString(40,y,f"{day:02d}.{mo:02d}.2026"); c.drawString(110,y,d)
+        c.drawRightString(470,y,f(amt)); c.drawRightString(560,y,f(bal))
+        exp.append({"date":f"2026-{mo:02d}-{day:02d}","description":d,"amount":amt,"balance":bal})
+        y-=14
+        if y<80: c.showPage(); y=700; header()
+    c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
+card("tests/fixture_card.pdf"); eu("tests/fixture_eu.pdf"); print("ok2")

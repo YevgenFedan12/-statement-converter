@@ -8,20 +8,55 @@
   "phase": "pre-launch: product built and tested, waiting for hosting repo + payment account",
   "owner_minutes_spent": 0,
   "metrics": {
-    "revenue_gross_usd": 0, "refunds_usd": 0, "payment_fees_usd": 0, "orders": 0, "customers": 0,
-    "active_subscriptions": 0, "avg_order_usd": 0, "visitors_30d": null, "conversion_rate": null, "cac_usd": 0, "synced_at": null
+    "revenue_gross_usd": 0,
+    "refunds_usd": 0,
+    "payment_fees_usd": 0,
+    "orders": 0,
+    "customers": 0,
+    "active_subscriptions": 0,
+    "avg_order_usd": 0,
+    "visitors_30d": null,
+    "conversion_rate": null,
+    "cac_usd": 0,
+    "synced_at": null
   },
-  "infrastructure": { "site": "not deployed", "payments": "not connected", "license_worker": "not deployed", "ci": "written, not running", "scheduled_agent": "not created" },
+  "infrastructure": {
+    "site": "not deployed",
+    "payments": "not connected",
+    "license_worker": "not deployed",
+    "ci": "written, not running",
+    "scheduled_agent": "not created"
+  },
   "experiments": [
-    { "id": "E1", "name": "SEO guides: 12 high-intent pages", "metric": "Google impressions >= 1,000/week by day 45", "status": "ready, not live" },
-    { "id": "E2", "name": "Pricing: $19/mo vs $99 lifetime launch deal", "metric": "first 10 orders split; switch default if lifetime > 70%", "status": "waiting for payments" },
-    { "id": "E3", "name": "Free tier: 2 exports/day, 5 pages", "metric": "free->paid conversion >= 2% of activated users", "status": "waiting for analytics" }
+    {
+      "id": "E1",
+      "name": "SEO guides: 19 high-intent pages",
+      "metric": "Google impressions >= 1,000/week by day 45",
+      "status": "ready, not live"
+    },
+    {
+      "id": "E2",
+      "name": "Pricing: $19/mo vs $99 lifetime launch deal",
+      "metric": "first 10 orders split; switch default if lifetime > 70%",
+      "status": "waiting for payments"
+    },
+    {
+      "id": "E3",
+      "name": "Free tier: 2 exports/day, 5 pages",
+      "metric": "free->paid conversion >= 2% of activated users",
+      "status": "waiting for analytics"
+    }
   ],
   "risks": [
     "No traffic yet: SEO takes 2-4 months to rank a new domain; github.io subdomain ranks worse than an own domain.",
-    "Parser tested on synthetic layouts only; real bank layouts will fail in places until fixed from feedback.",
+    "Parser tested on 5 synthetic layouts (US, UK, ISO, credit card, EU) only; real bank layouts will need fixes from user feedback.",
     "Competitive market (DocuClipper, BankStatementConverter, Bank Converter etc.).",
     "Revenue figures in a public repo are public."
   ],
-  "owner_actions_open": ["A1", "A2", "A3", "A4"]
+  "owner_actions_open": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ]
 }

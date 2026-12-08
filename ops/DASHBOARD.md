@@ -1,5 +1,5 @@
 # StatementLocal — dashboard
-_Generated 2026-12-08T08:52:32.977Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-08T08:59:28.019Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
@@ -29,13 +29,13 @@ _Generated 2026-12-08T08:52:32.977Z from ops/state.json. Numbers come only from 
 - scheduled_agent: not created
 
 ## Experiments
-- E1 SEO guides: 12 high-intent pages — Google impressions >= 1,000/week by day 45 — **ready, not live**
+- E1 SEO guides: 19 high-intent pages — Google impressions >= 1,000/week by day 45 — **ready, not live**
 - E2 Pricing: $19/mo vs $99 lifetime launch deal — first 10 orders split; switch default if lifetime > 70% — **waiting for payments**
 - E3 Free tier: 2 exports/day, 5 pages — free->paid conversion >= 2% of activated users — **waiting for analytics**
 
 ## Risks
 - No traffic yet: SEO takes 2-4 months to rank a new domain; github.io subdomain ranks worse than an own domain.
-- Parser tested on synthetic layouts only; real bank layouts will fail in places until fixed from feedback.
+- Parser tested on 5 synthetic layouts (US, UK, ISO, credit card, EU) only; real bank layouts will need fixes from user feedback.
 - Competitive market (DocuClipper, BankStatementConverter, Bank Converter etc.).
 - Revenue figures in a public repo are public.
 

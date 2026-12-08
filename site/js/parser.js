@@ -17,7 +17,7 @@ const DATE_RES = [
 
 function yr(s) { const n = +s; return s.length === 2 ? 2000 + n : n; }
 
-const AMOUNT_RE = /^\(?-?[$£€]?\s?-?\d{1,3}(?:[,\s]\d{3})*(?:[.,]\d{2})\)?(?:\s?(?:CR|DR|-))?$|^\(?-?[$£€]?\s?-?\d+[.,]\d{2}\)?(?:\s?(?:CR|DR|-))?$/i;
+const AMOUNT_RE = /^\(?-?[$£€]?\s?-?\d{1,3}(?:[.,\s]\d{3})*(?:[.,]\d{2})\)?(?:\s?(?:CR|DR|-))?$|^\(?-?[$£€]?\s?-?\d+[.,]\d{2}\)?(?:\s?(?:CR|DR|-))?$/i;
 
 export function parseAmount(s) {
   if (s == null) return null;
@@ -86,6 +86,8 @@ const HEADER_KEYS = {
 function findHeader(lines) {
   for (const l of lines) {
     if (!/date/i.test(l.text)) continue;
+    if (/\d{2}/.test(l.text)) continue; // header rows hold labels, not values
+    if (!l.cells.some(c => /^(trans(action)?\.? )?date$|^date\b/i.test(c.str))) continue;
     const cols = {};
     for (const c of l.cells) {
       const right = c.x + c.w;
@@ -98,8 +100,11 @@ function findHeader(lines) {
 
 const SKIP_RE = /\b(opening balance|closing balance|balance (brought|carried) forward|beginning balance|ending balance|previous balance|new balance|total|subtotal|page \d+)\b/i;
 
+const CARD_RE = /\b(credit card|card statement|minimum payment|payment due date|credit limit|available credit)\b/i;
+
 export function parseStatement(pages, opts = {}) {
   let header = null;
+  const card = opts.card ?? CARD_RE.test(pages.flat().map(i => i.str).join(' '));
   const raw = [];
   for (const items of pages) {
     const lines = toLines(items);
@@ -112,14 +117,19 @@ export function parseStatement(pages, opts = {}) {
       const d = matchDate(l.text);
       // amounts = trailing cells that parse as money
       const amounts = [];
+      let suffix = '', end = l.cells.length;
       for (let i = l.cells.length - 1; i >= 0; i--) {
-        const v = parseAmount(l.cells[i].str);
+        const cs = l.cells[i].str;
+        if (/^(CR|DR)$/i.test(cs) && i === l.cells.length - 1) { suffix = ' ' + cs.toUpperCase(); continue; }
+        const v = parseAmount(cs + (amounts.length ? '' : suffix));
         if (v == null) break;
-        amounts.unshift({ v, right: l.cells[i].x + l.cells[i].w, str: l.cells[i].str });
+        const marked = /\(|CR\b|-\s*$|^-/i.test(cs + (amounts.length ? '' : suffix));
+        amounts.unshift({ v, marked, right: l.cells[i].x + l.cells[i].w, str: cs });
+        end = i;
       }
       if (d && amounts.length && !SKIP_RE.test(l.text)) {
         const amountText = amounts.map(a => a.str);
-        let desc = l.cells.slice(0, l.cells.length - amounts.length).map(c => c.str).join(' ');
+        let desc = l.cells.slice(0, end).map(c => c.str).join(' ');
         desc = desc.slice(d.raw.length).trim();
         // remove a second (posting) date at the start of description
         const d2 = matchDate(desc);
@@ -142,7 +152,7 @@ export function parseStatement(pages, opts = {}) {
     let mo = a, da = b;
     if (r.date.ambiguous && dmy) { mo = b; da = a; }
     out.date = `${y || fallbackYear}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
-    assignAmounts(out, r.amounts, r.header);
+    assignAmounts(out, r.amounts, r.header, card);
     return out;
   });
   inferSignsFromBalance(rows);
@@ -151,7 +161,7 @@ export function parseStatement(pages, opts = {}) {
     if (r.debit == null && r.credit == null) { if (r.amount < 0) r.debit = -r.amount; else r.credit = r.amount; }
     r.amount = round2(r.amount);
   }
-  return { rows, meta: { dayFirst: dmy, header: !!header } };
+  return { rows, meta: { dayFirst: dmy, header: !!header, card } };
 }
 
 function round2(v) { return Math.round(v * 100) / 100; }
@@ -162,7 +172,13 @@ function nearest(cols, right) {
   return bd < 60 ? best : null;
 }
 
-function assignAmounts(out, amounts, header) {
+function assignAmounts(out, amounts, header, card) {
+  // Card statements: unsigned amount = charge (money out); CR, minus or brackets = payment/refund (money in).
+  if (card && !(header && (header.debit != null || header.credit != null))) {
+    const a = header && header.balance != null && amounts.length > 1 ? amounts[amounts.length - 2] : amounts[amounts.length - 1];
+    out.amount = a.marked ? Math.abs(a.v) : -Math.abs(a.v);
+    return;
+  }
   if (header) {
     let used = false;
     for (const a of amounts) {

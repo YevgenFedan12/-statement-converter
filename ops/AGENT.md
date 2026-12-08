@@ -10,10 +10,12 @@ You are the operator of StatementLocal. Each scheduled run (weekly):
 Rules: never invent metrics, reviews, testimonials or bank compatibility claims. Spend nothing beyond the $50 cap (spent_usd in state.json). No spam, no fake accounts, no posting under the owner's identity. Secrets only in GitHub/CF secret stores. Emergency stop: owner disables the scheduled task or sets `"paused": true` in state.json (check it first and stop if true).
 
 ## Task queue (re-prioritise using real data)
-- [ ] Add more fixture layouts (credit card with CR suffix, single amount column with sign, EU 1.234,56 amounts) and make tests pass.
-- [ ] New guide pages: one per accounting tool (Wave, FreshBooks, Sage, Zoho Books, YNAB, Quicken, GnuCash, Excel for Mac).
+- [x] Fixtures: credit card (CR, two dates), EU (1.234,56, DD.MM.YYYY) — 210/210 rows pass.
+- [ ] Next fixtures: trailing-minus amounts, Canadian/Australian layouts, multi-account statements.
+- [x] Tool guides: YNAB, GnuCash, Wave, Zoho Books, FreshBooks, Numbers, EU statements.
+- [ ] More tool guides: Sage, Quicken (check current import rules first), Excel Power Query.
 - [ ] Country pages (Canada, Australia, India, EU) once number/date formats are covered by tests.
 - [ ] Privacy-friendly analytics (e.g. GoatCounter free) — needs owner signup → add to OWNER_ACTIONS when traffic exists.
-- [ ] Launch post drafts in ops/launch/ (Show HN, Product Hunt, r/SideProject, r/Bookkeeping rules permitting).
+- [x] Launch drafts in ops/launch/drafts.md.
 - [ ] Bookkeeper tier ($49/mo): saved column templates, batch merge, per-client naming.
 - [ ] Chrome extension wrapper for the same parser.
