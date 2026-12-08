@@ -5,3 +5,4 @@
 - 2026-12-08 Wrote CI/deploy + uptime/sales-sync workflows, license worker, dashboard. Spend: $0.
 - 2026-12-08 Parser: EU amounts, standalone CR cells, card sign convention, stricter header detection; 5 layouts 210/210 rows.
 - 2026-12-08 +7 guides (19 total), FAQ updated, launch drafts written. Spend: $0.
+- 2026-12-08 Repo created by owner; code pushed; CI build+tests pass on GitHub. Deploy failed: Pages not enabled. Added daily redeploy schedule.

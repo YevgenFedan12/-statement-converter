@@ -1,9 +1,8 @@
 # Owner actions (batched). Total time ≈ 35 min, cost $0 (optional domain ≈ $10)
 
-## A1 — Create the GitHub repo (2 min) — unblocks: hosting, CI, autonomous agent
-1. Open https://github.com/new — name `statement-converter`, **Public**, no README. Create.
-2. Tell Claude "repo created". Claude pushes the code and turns on Pages.
-   (Settings → Pages → Source: "GitHub Actions" — Claude will tell you if it can't do this itself.)
+## A1 — Create the GitHub repo — DONE 2026-12-08 (YevgenFedan12/-statement-converter), Claude app access granted
+## A1b — Enable GitHub Pages (1 min) — unblocks: public site
+1. https://github.com/YevgenFedan12/-statement-converter/settings/pages → Source: **GitHub Actions**. The daily workflow deploys automatically after that.
 
 ## A2 — Lemon Squeezy store (15 min, identity verification) — unblocks: payments
 Why you: payment accounts need your identity and payout bank details.

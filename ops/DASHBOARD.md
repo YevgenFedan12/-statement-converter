@@ -1,10 +1,10 @@
 # StatementLocal — dashboard
-_Generated 2026-12-08T08:59:28.019Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-08T09:06:01.823Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
 | Day | 0 of 180 (180 left) |
-| Phase | pre-launch: product built and tested, waiting for hosting repo + payment account |
+| Phase | code pushed; CI tests pass on GitHub; waiting for owner to enable GitHub Pages, then payments |
 | Gross revenue (excl. tax) | $0 |
 | Refunds | $0 |
 | Payment fees (est.) | $0 |
@@ -18,15 +18,16 @@ _Generated 2026-12-08T08:59:28.019Z from ops/state.json. Numbers come only from 
 | Conversion | n/a (not measured yet) |
 | CAC | $0 (organic only) |
 | Run-rate projection at day 180 | $0 |
-| Owner time spent | 0 min |
+| Owner time spent | 3 min |
 | Last sales sync | n/a (not measured yet) |
 
 ## Infrastructure
-- site: not deployed
+- site: deploy blocked: GitHub Pages not enabled (owner action A1b)
 - payments: not connected
 - license_worker: not deployed
-- ci: written, not running
+- ci: running on GitHub: build+tests pass
 - scheduled_agent: not created
+- repo: pushed 2026-12-08
 
 ## Experiments
 - E1 SEO guides: 19 high-intent pages — Google impressions >= 1,000/week by day 45 — **ready, not live**
@@ -40,4 +41,4 @@ _Generated 2026-12-08T08:59:28.019Z from ops/state.json. Numbers come only from 
 - Revenue figures in a public repo are public.
 
 ## Open owner actions
-A1, A2, A3, A4 — see ops/OWNER_ACTIONS.md
+A1b, A2, A3, A4 — see ops/OWNER_ACTIONS.md
