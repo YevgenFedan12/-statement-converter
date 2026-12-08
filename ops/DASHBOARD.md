@@ -1,5 +1,5 @@
 # StatementLocal — dashboard
-_Generated 2026-12-08T12:40:27.082Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-08T13:59:32.098Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
@@ -18,12 +18,12 @@ _Generated 2026-12-08T12:40:27.082Z from ops/state.json. Numbers come only from 
 | Conversion | n/a (not measured yet) |
 | CAC | $0 (organic only) |
 | Run-rate projection at day 180 | $0 |
-| Owner time spent | 20 min |
+| Owner time spent | 40 min |
 | Last sales sync | n/a (not measured yet) |
 
 ## Infrastructure
 - site: LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)
-- payments: Stripe sandbox: products, 3 prices, 3 Payment Links (Managed Payments, redirect with session_id) created via API; live mode pending account activation
+- payments: Stripe LIVE: products, prices, 3 Payment Links (Managed Payments) created via API (ops/stripe_links.live.json); account under Stripe review; links NOT on site until license worker is live
 - license_worker: rewritten for Stripe (checkout session id = license key), unit-tested; not deployed (A3)
 - ci: running on GitHub: build+tests pass
 - scheduled_agent: twice weekly (Mon/Thu 19:37 UTC), fires into the original Claude session that holds push access
@@ -41,4 +41,4 @@ _Generated 2026-12-08T12:40:27.082Z from ops/state.json. Numbers come only from 
 - Revenue figures in a public repo are public.
 
 ## Open owner actions
-A2, A3, A4 — see ops/OWNER_ACTIONS.md
+A3, A4 — see ops/OWNER_ACTIONS.md

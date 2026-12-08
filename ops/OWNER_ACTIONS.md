@@ -4,7 +4,7 @@
 ## A1b — Enable GitHub Pages — DONE 2026-12-08
 1. https://github.com/YevgenFedan12/-statement-converter/settings/pages → Source: **GitHub Actions**. The daily workflow deploys automatically after that.
 
-## A2 — Stripe (payments) — IN PROGRESS 2026-12-08
+## A2 — Stripe (payments) — DONE 2026-12-08 (account under Stripe review; live key claude-ops given via secure form; live links created by Claude)
 Chosen setup: Stripe **Managed Payments** (Stripe is merchant of record: handles sales tax/VAT, fraud, disputes; +3.5% fee).
 1. ✅ Account created, onboarding done.
 2. Activate live payments: Dashboard → "Activate payments" → identity verification + payout bank account. (Only you can do this.)
@@ -14,10 +14,12 @@ Chosen setup: Stripe **Managed Payments** (Stripe is merchant of record: handles
    and give it to Claude through the secure form Claude shows. Claude creates the live links and puts them on the site.
 4. Later, for sales sync: Developers → API keys → Create restricted key "statementlocal-readonly" with **Read** on Checkout Sessions, Subscriptions, Charges, Balance transactions. Add it as GitHub secret `STRIPE_KEY`: https://github.com/YevgenFedan12/-statement-converter/settings/secrets/actions/new
 
-## A3 — Cloudflare Worker (license checks) (5 min)
-1. https://dash.cloudflare.com/sign-up (free) → Workers & Pages → Create → "Hello World" worker → Edit code → paste worker/license.js → Deploy.
-2. Worker → Settings → Variables and Secrets: secret `STRIPE_KEY` = the read-only restricted key from A2.4; text `ALLOWED_ORIGIN` = `https://yevgenfedan12.github.io`.
-3. Send Claude the worker URL (https://<name>.<you>.workers.dev).
+## A3 — Cloudflare Worker (license checks) (≈7 min) — NEXT
+1. Stripe (live) → API keys → Create restricted key "statementlocal-worker" → Custom permissions → **Read** on: Checkout Sessions, Subscriptions, Payment Intents, Charges and Refunds. Create, copy `rk_live_...`.
+2. https://dash.cloudflare.com/sign-up (free) → Workers & Pages → Create → Create Worker → name `statementlocal-license` → Deploy.
+3. "Edit code" → delete everything → paste all of https://raw.githubusercontent.com/YevgenFedan12/-statement-converter/main/worker/license.js → Deploy.
+4. Worker → Settings → Variables and Secrets → Add: type **Secret**, name `STRIPE_KEY`, value = key from step 1. Add: type **Text**, name `ALLOWED_ORIGIN`, value `https://yevgenfedan12.github.io`. Deploy.
+5. Send Claude the worker URL (https://statementlocal-license.<you>.workers.dev). Claude then puts the payment links on the site.
 
 ## A4 — Optional, recommended: domain (5 min, ≈ $10/yr) — unblocks: better SEO
 Buy e.g. statementlocal.com at Cloudflare Registrar (at cost). Tell Claude the domain; Claude adds the CNAME file and DNS instructions.
