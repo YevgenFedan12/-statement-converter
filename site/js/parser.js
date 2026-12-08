@@ -10,7 +10,7 @@ const DATE_RES = [
   // 01/31/2026, 31/01/26, 01-31, 1.31.2026
   { re: /^(\d{1,2})[-/.](\d{1,2})(?:[-/.](\d{2,4}))?\b/, f: m => [m[3] ? yr(m[3]) : null, +m[1], +m[2]], ambiguous: true },
   // 31 Jan 2026, 31 Jan, 31-Jan-26
-  { re: /^(\d{1,2})[ -]([A-Za-z]{3,4})\.?(?:[ -,]+(\d{2,4}))?\b/, f: m => MONTHS[m[2].toLowerCase()] ? [m[3] ? yr(m[3]) : null, MONTHS[m[2].toLowerCase()], +m[1]] : null },
+  { re: /^(\d{1,2})[ -]([A-Za-z]{3,4})\.?(?:[ ,-]+(\d{2,4}))?\b/, f: m => MONTHS[m[2].toLowerCase()] ? [m[3] ? yr(m[3]) : null, MONTHS[m[2].toLowerCase()], +m[1]] : null },
   // Jan 31, 2026 / Jan 31
   { re: /^([A-Za-z]{3,4})\.? (\d{1,2})(?:,? (\d{4}))?\b/, f: m => MONTHS[m[1].toLowerCase()] ? [m[3] ? +m[3] : null, MONTHS[m[1].toLowerCase()], +m[2]] : null },
 ];

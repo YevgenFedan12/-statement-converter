@@ -9,7 +9,7 @@ async function extract(file){
   return pages;
 }
 let fail=0;
-for (const s of ['us','uk','iso','card','eu']){
+for (const s of ['us','uk','iso','card','eu','trail']){
   const f=`tests/fixture_${s}.pdf`; const exp=JSON.parse(fs.readFileSync(f.replace('.pdf','.json')));
   const {rows,meta}=parseStatement(await extract(f),{year:2026});
   let ok=0; const errs=[];

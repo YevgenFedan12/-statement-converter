@@ -91,3 +91,23 @@ def eu(path, n=40):
         if y<80: c.showPage(); y=700; header()
     c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
 card("tests/fixture_card.pdf"); eu("tests/fixture_eu.pdf"); print("ok2")
+
+# --- Trailing-minus debits ("45.20-"), DD-Mon-YY dates, single Amount column + Balance ---
+def trail(path, n=40):
+    c=canvas.Canvas(path,pagesize=letter); exp=[]; y=700; bal=3200.00
+    def f(v): return f"{abs(v):,.2f}" + ("-" if v<0 else "")
+    def header():
+        c.setFont("Helvetica-Bold",9)
+        for x,t in [(40,"Date"),(110,"Transaction Details")]: c.drawString(x,730,t)
+        c.drawRightString(470,730,"Amount"); c.drawRightString(560,730,"Balance"); c.setFont("Helvetica",9)
+    header()
+    for i in range(n):
+        d=random.choice(DESCS); day=1+i%28; mo=6
+        amt=round(random.uniform(4,900),2)*(1 if random.random()<0.3 else -1); bal=round(bal+amt,2)
+        c.drawString(40,y,f"{day:02d}-Jun-26"); c.drawString(110,y,d)
+        c.drawRightString(470,y,f(amt)); c.drawRightString(560,y,f(bal))
+        exp.append({"date":f"2026-{mo:02d}-{day:02d}","description":d,"amount":amt,"balance":bal})
+        y-=14
+        if y<80: c.showPage(); y=700; header()
+    c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
+trail("tests/fixture_trail.pdf"); print("ok3")

@@ -8,3 +8,4 @@
 - 2026-12-08 Repo created by owner; code pushed; CI build+tests pass on GitHub. Deploy failed: Pages not enabled. Added daily redeploy schedule.
 - 2026-12-08 Owner enabled GitHub Pages; redeploy triggered.
 - 2026-12-08 Site LIVE; added post-deploy smoke test (passes). First scheduled run failed: fresh sessions lack push access -> schedule moved into the main session that has it.
+- 2026-12-08 Scheduled run #1 (test): healthy (tests + CI + smoke green). Added trailing-minus/DD-Mon-YY fixture; it exposed a date-regex bug ([ -,] range) that dropped years — fixed. 250/250 rows.

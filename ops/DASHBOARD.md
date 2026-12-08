@@ -1,5 +1,5 @@
 # StatementLocal — dashboard
-_Generated 2026-12-08T09:11:29.137Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-08T09:13:02.544Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
@@ -36,7 +36,7 @@ _Generated 2026-12-08T09:11:29.137Z from ops/state.json. Numbers come only from 
 
 ## Risks
 - No traffic yet: SEO takes 2-4 months to rank a new domain; github.io subdomain ranks worse than an own domain.
-- Parser tested on 5 synthetic layouts (US, UK, ISO, credit card, EU) only; real bank layouts will need fixes from user feedback.
+- Parser tested on 6 synthetic layouts (US, UK, ISO, credit card, EU, trailing-minus DD-Mon-YY) only; real bank layouts will need fixes from user feedback.
 - Competitive market (DocuClipper, BankStatementConverter, Bank Converter etc.).
 - Revenue figures in a public repo are public.
 

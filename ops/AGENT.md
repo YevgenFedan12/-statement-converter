@@ -11,7 +11,8 @@ Rules: never invent metrics, reviews, testimonials or bank compatibility claims.
 
 ## Task queue (re-prioritise using real data)
 - [x] Fixtures: credit card (CR, two dates), EU (1.234,56, DD.MM.YYYY) — 210/210 rows pass.
-- [ ] Next fixtures: trailing-minus amounts, Canadian/Australian layouts, multi-account statements.
+- [x] Trailing-minus amounts + DD-Mon-YY dates (fixed date-regex range bug) — 6 layouts, 250/250 rows.
+- [ ] Next fixtures: Canadian/Australian layouts, multi-account statements, statements with no year in dates spanning Dec->Jan.
 - [x] Tool guides: YNAB, GnuCash, Wave, Zoho Books, FreshBooks, Numbers, EU statements.
 - [ ] More tool guides: Sage, Quicken (check current import rules first), Excel Power Query.
 - [ ] Country pages (Canada, Australia, India, EU) once number/date formats are covered by tests.
