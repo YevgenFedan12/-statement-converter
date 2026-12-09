@@ -1,7 +1,7 @@
 # Пакет запуска StatementLocal
 
 Публикует владелец со своих аккаунтов. Claude готовит тексты, картинки и ответы на комментарии.
-`{URL}` = адрес сайта (свой домен, если куплен, иначе https://yevgenfedan12.github.io/-statement-converter/).
+Адрес сайта: https://yevgenfedan12.github.io/-statement-converter/ (владелец решил пока без своего домена, 2026-12-09).
 
 ## Правила (обязательно)
 - Одна публикация на площадку. Не просить голосов/апвоутов, не публиковать с нескольких аккаунтов.
@@ -30,7 +30,7 @@
 
 ## 1. Show HN — https://news.ycombinator.com/submit
 **Title:** `Show HN: StatementLocal – bank statement PDF to CSV, entirely in the browser`
-**URL:** `{URL}`
+**URL:** `https://yevgenfedan12.github.io/-statement-converter/`
 **Text** (оставить пустым, если указан URL; этот текст публикуется первым комментарием):
 
 > Hi HN. StatementLocal converts PDF bank statements into CSV, Excel, QIF or OFX without uploading them anywhere. It's a static page: pdf.js extracts the text with x/y positions, the parser groups items into lines, keeps the lines that start with a date and end with amounts, maps amounts to debit/credit/balance columns using the header's x positions, and falls back to running-balance deltas to work out signs when there is only one amount column. It handles MM/DD vs DD/MM, "1.234,56" amounts, descriptions that wrap onto a second line, and credit-card statements with CR markers.
@@ -48,7 +48,7 @@
 >
 > There's a "Try a sample statement" button if you don't want to use your own. Free tier: 2 CSVs a day.
 >
-> {URL}
+> https://yevgenfedan12.github.io/-statement-converter/
 >
 > I'd love feedback, especially statements it gets wrong (bank + what broke, no need to share the file).
 
@@ -61,7 +61,7 @@
 
 ## 4. Листинги
 **AlternativeTo** (https://alternativeto.net/ → Add application)
-- Name: StatementLocal · URL: {URL} · License: Freemium · Platforms: Online / Web
+- Name: StatementLocal · URL: https://yevgenfedan12.github.io/-statement-converter/ · License: Freemium · Platforms: Online / Web
 - Short description: `Convert PDF bank statements to CSV, Excel, QIF or OFX in your browser. Files are never uploaded.`
 - Alternative to: DocuClipper, Bank Statement Converter (bankstatementconverter.com), Nanonets, Docparser
 - Tags: bank-statement, pdf-to-excel, pdf-to-csv, privacy, accounting

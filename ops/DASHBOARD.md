@@ -1,5 +1,5 @@
 # StatementLocal — dashboard
-_Generated 2026-12-09T08:17:46.634Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-09T08:34:33.100Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
@@ -42,4 +42,4 @@ _Generated 2026-12-09T08:17:46.634Z from ops/state.json. Numbers come only from 
 - Revenue figures in a public repo are public.
 
 ## Open owner actions
-A4 domain (recommended before launch), A5 launch posts, A6 Search Console, A7 analytics token — see ops/OWNER_ACTIONS.md
+A6 Search Console, A7 analytics token, A8 support mailbox, A5 launch posts (after A6-A8), A4 domain (deferred) — see ops/OWNER_ACTIONS.md

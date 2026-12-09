@@ -62,10 +62,11 @@
     "Revenue figures in a public repo are public."
   ],
   "owner_actions_open": [
-    "A4 domain (recommended before launch)",
-    "A5 launch posts",
     "A6 Search Console",
-    "A7 analytics token"
+    "A7 analytics token",
+    "A8 support mailbox",
+    "A5 launch posts (after A6-A8)",
+    "A4 domain (deferred)"
   ],
   "repo": "https://github.com/YevgenFedan12/-statement-converter",
   "site_url": "https://yevgenfedan12.github.io/-statement-converter/",
