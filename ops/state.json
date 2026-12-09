@@ -18,7 +18,8 @@
     "visitors_30d": null,
     "conversion_rate": null,
     "cac_usd": 0,
-    "synced_at": null
+    "synced_at": null,
+    "parser_benchmark": "98/99 transactions on Bankstatemently Open Benchmark basic tier (2026-12-09)"
   },
   "infrastructure": {
     "site": "LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)",
@@ -56,7 +57,7 @@
   ],
   "risks": [
     "No traffic yet: SEO takes 2-4 months to rank a new domain; github.io subdomain ranks worse than an own domain.",
-    "Parser tested on 6 synthetic layouts (US, UK, ISO, credit card, EU, trailing-minus DD-Mon-YY) only; real bank layouts will need fixes from user feedback.",
+    "Parser tested on 7 own layouts + 5 third-party benchmark statements (SG, US card, NL, HK, CA-French): 98/99 transactions. Real bank layouts will still need fixes from user feedback; scanned PDFs unsupported.",
     "Competitive market (DocuClipper, BankStatementConverter, Bank Converter etc.).",
     "Revenue figures in a public repo are public."
   ],

@@ -20,4 +20,16 @@ for (const [s,f,ef] of cases){
   if(!pass) fail++;
   console.log(s, pass?'PASS':'FAIL', `${ok}/${exp.length} rows matched, parsed ${rows.length}`, pass?'':JSON.stringify(errs,null,0));
 }
+// Year inference for dates printed without a year
+const page = lines => lines.map((cells, i) => cells.map(([x, str]) => ({ str, x, y: 700 - i * 14, w: str.length * 4.5 }))).flat();
+const yrCases = [
+  ['dec-jan period', [[[40,'Statement period 15 Dec 2025 - 14 Jan 2026']], [[40,'Date'],[110,'Description'],[400,'Amount'],[480,'Balance']], [[40,'Dec 20'],[110,'COFFEE'],[400,'-4.50'],[480,'100.00']], [[40,'Jan 03'],[110,'RENT'],[400,'-50.00'],[480,'50.00']]], {}, ['2025-12-20','2026-01-03']],
+  ['no anchor, past', [[[40,'Date'],[110,'Description'],[400,'Amount']], [[40,'Dec 20'],[110,'COFFEE'],[400,'-4.50']]], { today: new Date('2026-01-10') }, ['2025-12-20']],
+  ['stray notice year', [[[40,'Period 01/09/2025 - 30/09/2025']], [[40,'Fee waived from 1 Sep 2024']], [[40,'Date'],[110,'Description'],[400,'Amount']], [[40,'1 Sep'],[110,'SHOP'],[400,'-4.50']], [[300,'30/09/2025']]], {}, ['2025-09-01']],
+];
+for (const [name, lines, opts, want] of yrCases) {
+  const got = parseStatement([page(lines)], opts).rows.map(r => r.date);
+  const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++;
+  console.log('year:', name, ok ? 'PASS' : `FAIL got ${got} want ${want}`);
+}
 process.exit(fail?1:0);

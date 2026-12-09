@@ -2,36 +2,70 @@
 // Input: array of pages, each an array of text items {str, x, y, w}.
 // Output: { rows: [{date, description, debit, credit, amount, balance}], meta }
 
-const MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+// Month names: English, Dutch, French, German, Spanish, Italian, Portuguese, Polish (accents stripped).
+const MONTH_WORDS = {
+  1: 'jan january janv janvier januar januari enero ene gennaio gen janeiro styczen sty',
+  2: 'feb february fev fevr fevrier februar februari febrero febbraio fevereiro luty lut',
+  3: 'mar march mars marz maerz mrz maart mrt marzo marco marzec',
+  4: 'apr april avr avril abril abr aprile kwiecien kwi',
+  5: 'may mai mei mayo maggio mag maio maj',
+  6: 'jun june juin juni junio giugno giu junho czerwiec cze',
+  7: 'jul july juil juillet juli julio luglio lug julho lipiec lip',
+  8: 'aug august aout augustus agosto ago sierpien sie',
+  9: 'sep sept september septembre septiembre settembre set setembro wrzesien wrz',
+  10: 'oct october octobre okt oktober octubre ottobre ott outubro out pazdziernik paz',
+  11: 'nov november novembre noviembre novembro listopad lis',
+  12: 'dec december decembre dez dezember diciembre dic dicembre dezembro grudzien gru',
+};
+const MONTHS = {}, MONTHS_EN = {};
+for (const [n, words] of Object.entries(MONTH_WORDS)) for (const w of words.split(' ')) MONTHS[w] = +n;
+'jan feb mar apr may jun jul aug sep sept oct nov dec january february march april june july august september october november december'
+  .split(' ').forEach(w => { MONTHS_EN[w] = MONTHS[w]; });
+const norm = w => w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\.$/, '');
+const monthOf = (w, en) => (en ? MONTHS_EN : MONTHS)[norm(w)] || null;
+const L = 'A-Za-zÀ-ſ';
 
 const DATE_RES = [
   // 2026-01-31
-  { re: /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b/, f: m => [+m[1], +m[2], +m[3]] },
+  { re: /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?![\d])/, f: m => [+m[1], +m[2], +m[3]] },
   // 01/31/2026, 31/01/26, 01-31, 1.31.2026
-  { re: /^(\d{1,2})[-/.](\d{1,2})(?:[-/.](\d{2,4}))?\b/, f: m => [m[3] ? yr(m[3]) : null, +m[1], +m[2]], ambiguous: true },
-  // 31 Jan 2026, 31 Jan, 31-Jan-26
-  { re: /^(\d{1,2})[ -]([A-Za-z]{3,4})\.?(?:[ ,-]+(\d{2,4}))?\b/, f: m => MONTHS[m[2].toLowerCase()] ? [m[3] ? yr(m[3]) : null, MONTHS[m[2].toLowerCase()], +m[1]] : null },
-  // Jan 31, 2026 / Jan 31
-  { re: /^([A-Za-z]{3,4})\.? (\d{1,2})(?:,? (\d{4}))?\b/, f: m => MONTHS[m[1].toLowerCase()] ? [m[3] ? +m[3] : null, MONTHS[m[1].toLowerCase()], +m[2]] : null },
+  { re: /^(\d{1,2})[-/.](\d{1,2})(?:[-/.](\d{4}|\d{2}))?(?![\d.,/])/, f: m => [m[3] ? yr(m[3]) : null, +m[1], +m[2]], ambiguous: true },
+  // 31 Jan 2026, 31 Jan, 31-Jan-26, 1. Mai 2025, 02 janv. 25
+  { re: new RegExp(`^(\\d{1,2})\\.?[ -]([${L}]{3,12})\\.?(?:[ ,-]+(\\d{4}|\\d{2})(?![\\d.,]))?(?![${L}])`), f: m => monthOf(m[2]) ? [m[3] ? yr(m[3]) : null, monthOf(m[2]), +m[1]] : null },
+  // Jan 31, 2026 / Jan 31 / January 31 (English only: month-first is an English convention)
+  { re: /^([A-Za-z]{3,9})\.? (\d{1,2})(?:,? (\d{4}))?(?![\d.,])/, f: m => monthOf(m[1], true) ? [m[3] ? +m[3] : null, monthOf(m[1], true), +m[2]] : null },
 ];
 
 function yr(s) { const n = +s; return s.length === 2 ? 2000 + n : n; }
 
-const AMOUNT_RE = /^\(?-?[$£€]?\s?-?\d{1,3}(?:[.,\s]\d{3})*(?:[.,]\d{2})\)?(?:\s?(?:CR|DR|-))?$|^\(?-?[$£€]?\s?-?\d+[.,]\d{2}\)?(?:\s?(?:CR|DR|-))?$/i;
+function validDate([y, a, b], ambiguous) {
+  if (y != null && (y < 1990 || y > 2099)) return false;
+  if (ambiguous) return a >= 1 && b >= 1 && a <= 31 && b <= 31 && (a <= 12 || b <= 12);
+  return a >= 1 && a <= 12 && b >= 1 && b <= 31;
+}
+
+const CUR = '(?:[$£€¥₹]|[A-Z]{3})';
+const NUM = `(?:\\d{1,3}(?:[.,\\s']\\d{3})+[.,]\\d{2}|\\d+[.,]\\d{2})`;
+const AMOUNT_RE = new RegExp(`^\\(?[-+]?\\s?(?:${CUR}\\s?)?[-+]?\\s?${NUM}\\)?(?:\\s?${CUR})?(?:\\s?(?:CR|DR|-|\\+))?$`, 'i');
+const CUR_RE = /[$£€¥₹]|\b[A-Z]{3}\b/g;
 
 export function parseAmount(s) {
   if (s == null) return null;
   let t = String(s).trim();
   if (!AMOUNT_RE.test(t)) return null;
   let neg = false;
-  if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1); }
   if (/\s?DR$/i.test(t)) { neg = true; t = t.replace(/\s?DR$/i, ''); }
-  if (/\s?CR$/i.test(t)) { t = t.replace(/\s?CR$/i, ''); }
-  if (/-$/.test(t)) { neg = true; t = t.slice(0, -1); }
-  t = t.replace(/[$£€\s]/g, '');
+  else if (/\s?CR$/i.test(t)) { t = t.replace(/\s?CR$/i, ''); }
+  t = t.replace(CUR_RE, '').trim();
+  if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1).trim(); }
+  if (/-$/.test(t)) { neg = true; t = t.slice(0, -1).trim(); }
+  else if (/\+$/.test(t)) { t = t.slice(0, -1).trim(); }
+  t = t.replace(/^([+-])\s+/, '$1');
   if (t.startsWith('-')) { neg = !neg; t = t.slice(1); }
+  else if (t.startsWith('+')) { t = t.slice(1); }
+  t = t.replace(/[\s']/g, '');
   // decimal separator: last . or , followed by exactly 2 digits
-  const m = t.match(/^(.*)[.,](\d{2})$/);
+  const m = t.match(/^(\d[\d.,]*)[.,](\d{2})$/);
   if (!m) return null;
   const whole = m[1].replace(/[.,]/g, '');
   const v = Number(whole + '.' + m[2]);
@@ -45,7 +79,7 @@ export function matchDate(s) {
     const m = t.match(d.re);
     if (m) {
       const parts = d.f(m);
-      if (!parts) continue;
+      if (!parts || !validDate(parts, d.ambiguous)) continue;
       return { raw: m[0], parts, ambiguous: !!d.ambiguous, rest: t.slice(m[0].length).trim() };
     }
   }
@@ -77,37 +111,60 @@ export function toLines(items) {
 }
 
 const HEADER_KEYS = {
-  debit: /\b(debit|debits|withdrawals?|paid out|money out|payments?|charges?)\b/i,
-  credit: /\b(credit|credits|deposits?|paid in|money in|receipts?)\b/i,
-  balance: /\b(balance|running balance)\b/i,
-  amount: /^\s*amount\s*$/i,
+  debit: /\b(debit|debits|withdrawals?|paid out|money out|payments?|charges?|d[ée]bits?|retraits?|ch[èe]ques|uitgaven|afschrijving|soll|belastung|ausgang|cargos?|retiros?|addebiti|uscite|wyp[łl]aty|obci[ąa][żz]enia)\b|^af$/i,
+  credit: /\b(credit|credits|deposits?|paid in|money in|receipts?|cr[ée]dits?|d[ée]p[ôo]ts?|inkomsten|bijschrijving|haben|gutschrift|eingang|abonos?|dep[óo]sitos?|accrediti|entrate|wp[łl]ywy|uznania)\b|^bij$/i,
+  balance: /\b(balance|running balance|solde|saldo|kontostand)\b/i,
+  amount: /^\s*(amount|bedrag|montant|betrag|importe|importo|kwota|valor)\b/i,
 };
+const DATE_HEAD = /^((trans(action)?|posting|value|booking|interest)\.? )?(date|datum|fecha|data)\b/i;
 
 function findHeader(lines) {
   for (const l of lines) {
-    if (!/date/i.test(l.text)) continue;
     if (/\d{2}/.test(l.text)) continue; // header rows hold labels, not values
-    if (!l.cells.some(c => /^(trans(action)?\.? )?date$|^date\b/i.test(c.str))) continue;
+    // column labels are short; sentences from the fine print are not headers
+    const words = c => c.str.split(/\s+/).length;
     const cols = {};
     for (const c of l.cells) {
+      if (words(c) > 5) continue;
       const right = c.x + c.w;
       for (const [k, re] of Object.entries(HEADER_KEYS)) if (re.test(c.str) && cols[k] == null) cols[k] = right;
     }
-    if (Object.keys(cols).length) return cols;
+    if (!Object.keys(cols).length) continue;
+    const hasDate = l.cells.some(c => words(c) <= 4 && DATE_HEAD.test(c.str));
+    // Without a "Date" label, accept only a transaction-table header: short labels incl. both debit and credit columns.
+    const labels = l.cells.every(c => words(c) <= 5 && !/-$/.test(c.str));
+    if (hasDate || (l.cells.length >= 3 && cols.debit != null && cols.credit != null && labels)) return cols;
   }
   return null;
 }
 
-const SKIP_RE = /\b(opening balance|closing balance|balance (brought|carried) forward|beginning balance|ending balance|previous balance|new balance|total|subtotal|page \d+)\b/i;
+const SKIP_RE = /\b(opening balance|closing balance|balance (brought|carried) forward|beginning balance|ending balance|previous balance|new balance|total|subtotal|page \d+|solde (d'ouverture|de fermeture|report[ée]|pr[ée]c[ée]dent|initial|final)|nouveau solde|saldo (inicial|final|anterior|actual)|beginsaldo|eindsaldo|anfangssaldo|endsaldo|alter kontostand|neuer kontostand|totaal|totale|summe|razem)\b/i;
+const OPENING_RE = /\b(opening balance|beginning balance|balance brought forward|brought forward|previous balance|starting balance|solde (d'ouverture|report[ée]|pr[ée]c[ée]dent|initial)|saldo (inicial|anterior)|beginsaldo|anfangssaldo|alter kontostand|saldo pocz[ąa]tkowe)\b/i;
 
 const CARD_RE = /\b(credit card|card statement|minimum payment|payment due date|credit limit|available credit)\b/i;
 
+// Re-join amounts that the PDF split into several text cells: "1" "200,45" "$" -> "1 200,45 $".
+function mergeCells(cells) {
+  const out = [];
+  for (const c of cells) {
+    const p = out[out.length - 1];
+    const gap = p ? c.x - (p.x + p.w) : Infinity;
+    const join = () => { p.str += ' ' + c.str; p.w = c.x + c.w - p.x; };
+    if (p && gap < 12 && /^(?:[$£€¥₹]|[A-Z]{3})$/.test(c.str) && /\d$/.test(p.str)) { join(); continue; }
+    if (p && gap < 8 && /^[-+]?\d{1,3}$/.test(p.str) && /^\d{3}(?:[.,\s']\d{3})*[.,]\d{2}(?!\d)/.test(c.str)) { join(); continue; }
+    if (p && gap < 6 && /^[-+]$/.test(p.str) && /^\d/.test(c.str)) { p.str += c.str; p.w = c.x + c.w - p.x; continue; }
+    out.push({ ...c });
+  }
+  return out;
+}
+
 export function parseStatement(pages, opts = {}) {
-  let header = null;
+  let header = null, opening = null;
   const card = opts.card ?? CARD_RE.test(pages.flat().map(i => i.str).join(' '));
-  const raw = [];
+  const raw = [], allText = [];
   for (const items of pages) {
     const lines = toLines(items);
+    for (const l of lines) { l.cells = mergeCells(l.cells); l.text = l.cells.map(c => c.str).join(' '); allText.push(l.text); }
     header = findHeader(lines) || header;
     if (raw.length) raw[raw.length - 1].contUsed = 9; // never continue across pages
     let lastY = null;
@@ -123,18 +180,21 @@ export function parseStatement(pages, opts = {}) {
         if (/^(CR|DR)$/i.test(cs) && i === l.cells.length - 1) { suffix = ' ' + cs.toUpperCase(); continue; }
         const v = parseAmount(cs + (amounts.length ? '' : suffix));
         if (v == null) break;
-        const marked = /\(|CR\b|-\s*$|^-/i.test(cs + (amounts.length ? '' : suffix));
+        const marked = /\(|CR\b|-\s*$|^\s*-/i.test(cs + (amounts.length ? '' : suffix));
         amounts.unshift({ v, marked, right: l.cells[i].x + l.cells[i].w, str: cs });
         end = i;
       }
-      if (d && amounts.length && !SKIP_RE.test(l.text)) {
+      // the date must sit before the amounts (a lone "95.33" is an amount, not 95 March 33rd)
+      const lead = l.cells.slice(0, end).map(c => c.str).join(' ');
+      const dl = end > 0 ? matchDate(lead) : null;
+      if (opening == null && !raw.length && amounts.length && OPENING_RE.test(l.text)) opening = amounts[amounts.length - 1].v;
+      if (dl && amounts.length && !SKIP_RE.test(l.text)) {
         const amountText = amounts.map(a => a.str);
-        let desc = l.cells.slice(0, end).map(c => c.str).join(' ');
-        desc = desc.slice(d.raw.length).trim();
+        let desc = lead.slice(dl.raw.length).trim();
         // remove a second (posting) date at the start of description
         const d2 = matchDate(desc);
         if (d2 && d2.rest !== desc) desc = d2.rest;
-        raw.push({ date: d, desc, amounts, amountText, header });
+        raw.push({ date: dl, desc, amounts, amountText, header });
       } else if (raw.length && gap < 16 && !d && !amounts.length && l.text.length < 120 && !SKIP_RE.test(l.text) && !/date/i.test(l.text)) {
         // continuation of previous description, only if it sits close below
         const prev = raw[raw.length - 1];
@@ -145,23 +205,64 @@ export function parseStatement(pages, opts = {}) {
     }
   }
   const dmy = guessDayFirst(raw);
-  const fallbackYear = opts.year || new Date().getFullYear();
+  const pickYear = yearPicker(allText, dmy, opts.year, opts.today);
   const rows = raw.map(r => {
     const out = { date: '', description: r.desc.trim(), debit: null, credit: null, amount: null, balance: null };
     let [y, a, b] = r.date.parts;
     let mo = a, da = b;
-    if (r.date.ambiguous && dmy) { mo = b; da = a; }
-    out.date = `${y || fallbackYear}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
+    if (r.date.ambiguous && (dmy || a > 12)) { mo = b; da = a; }
+    if (!y) y = pickYear(mo, da);
+    out.date = `${y}-${String(mo).padStart(2, '0')}-${String(da).padStart(2, '0')}`;
     assignAmounts(out, r.amounts, r.header, card);
     return out;
   });
-  inferSignsFromBalance(rows);
+  inferSignsFromBalance(rows, opening);
   for (const r of rows) {
     if (r.amount == null) r.amount = (r.credit || 0) - (r.debit || 0);
     if (r.debit == null && r.credit == null) { if (r.amount < 0) r.debit = -r.amount; else r.credit = r.amount; }
     r.amount = round2(r.amount);
   }
-  return { rows, meta: { dayFirst: dmy, header: !!header, card } };
+  return { rows, meta: { dayFirst: dmy, header: !!header, card, opening } };
+}
+
+// Dates printed without a year ("1 mei", "09/14") get the year that puts them closest to a full date
+// found elsewhere in the document (statement period, due date); this also handles Dec -> Jan statements.
+function yearPicker(texts, dmy, forcedYear, today = new Date()) {
+  if (forcedYear) return () => forcedYear;
+  const found = [];
+  const add = (y, m, d) => { if (y >= 1990 && y <= 2099 && m >= 1 && m <= 12) found.push(Date.UTC(y, m - 1, d || 15)); };
+  for (const t of texts) {
+    let m;
+    const iso = /\b((?:19|20)\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/g;
+    while ((m = iso.exec(t))) add(+m[1], +m[2], +m[3]);
+    const num = /\b(\d{1,2})[-/.](\d{1,2})[-/.]((?:19|20)\d{2})\b/g;
+    while ((m = num.exec(t))) { const a = +m[1], b = +m[2]; const [mo, da] = a > 12 ? [b, a] : b > 12 ? [a, b] : dmy ? [b, a] : [a, b]; add(+m[3], mo, da); }
+    const dmw = new RegExp(`\\b(\\d{1,2})\\.?\\s+([${L}]{3,12})\\.?,?\\s+((?:19|20)\\d{2})\\b`, 'g');
+    let rest = t.replace(dmw, (all, d, w, y) => { const mo = monthOf(w); if (mo) add(+y, mo, +d); return ' '; });
+    const mdw = /\b([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+((?:19|20)\d{2})\b/g;
+    rest = rest.replace(mdw, (all, w, d, y) => { const mo = monthOf(w, true); if (mo) add(+y, mo, +d); return ' '; });
+    const mw = new RegExp(`(?:^|[^${L}])([${L}]{3,12})\\.?\\s+((?:19|20)\\d{2})\\b`, 'g');
+    while ((m = mw.exec(rest))) { const mo = monthOf(m[1]); if (mo) add(+m[2], mo, 15); }
+  }
+  if (!found.length) {
+    // nothing to anchor on: assume the most recent past occurrence of that day
+    const ty = today.getUTCFullYear(), limit = today.getTime() + 31 * 864e5;
+    return (mo, da) => (Date.UTC(ty, mo - 1, da) > limit ? ty - 1 : ty);
+  }
+  // The statement period is printed most often (often on every page); stray dates in notices are rarer.
+  const count = {};
+  for (const f of found) { const y = new Date(f).getUTCFullYear(); count[y] = (count[y] || 0) + 1; }
+  const modal = +Object.keys(count).sort((a, b) => count[b] - count[a] || b - a)[0];
+  const anchors = found.filter(f => new Date(f).getUTCFullYear() === modal);
+  return (mo, da) => {
+    let best = modal, bd = Infinity;
+    for (const yy of [modal - 1, modal, modal + 1]) {
+      const t = Date.UTC(yy, mo - 1, da);
+      const dist = Math.min(...anchors.map(f => Math.abs(f - t)));
+      if (dist < bd) { bd = dist; best = yy; }
+    }
+    return best;
+  };
 }
 
 function round2(v) { return Math.round(v * 100) / 100; }
@@ -198,16 +299,13 @@ function assignAmounts(out, amounts, header, card) {
 }
 
 // When a single unsigned amount column + balance exist, use balance deltas to set signs.
-function inferSignsFromBalance(rows) {
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i], p = rows[i - 1];
-    if (r._signUnknown && r.balance != null && p.balance != null) {
-      const delta = round2(r.balance - p.balance);
+function inferSignsFromBalance(rows, opening) {
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i], prevBal = i ? rows[i - 1].balance : opening;
+    if (r._signUnknown && r.balance != null && prevBal != null) {
+      const delta = round2(r.balance - prevBal);
       if (Math.abs(Math.abs(delta) - Math.abs(r.amount)) < 0.005) r.amount = delta;
     }
-  }
-  if (rows[0] && rows[0]._signUnknown && rows[1] && rows[1].balance != null && rows[0].balance != null) {
-    // can't infer first row from previous; leave positive
   }
   for (const r of rows) delete r._signUnknown;
 }

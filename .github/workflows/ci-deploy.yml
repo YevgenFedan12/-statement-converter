@@ -15,6 +15,7 @@ jobs:
       - run: npm ci
       - run: pip install reportlab && python3 tests/make_fixtures.py
       - run: node tests/parser.test.mjs
+      - run: node tests/benchmark.test.mjs
       - run: node tests/worker.test.mjs
       - run: node scripts/build.mjs
         env: { SITE_URL: "${{ vars.SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}" }

@@ -1,9 +1,9 @@
 # StatementLocal — dashboard
-_Generated 2026-12-08T14:43:52.503Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-09T08:17:46.634Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
-| Day | 0 of 180 (180 left) |
+| Day | 1 of 180 (179 left) |
 | Phase | SELLING: site live with Stripe checkout + license worker; next: traffic (SEO, launch posts) |
 | Gross revenue (excl. tax) | $0 |
 | Refunds | $0 |
@@ -37,7 +37,7 @@ _Generated 2026-12-08T14:43:52.503Z from ops/state.json. Numbers come only from 
 
 ## Risks
 - No traffic yet: SEO takes 2-4 months to rank a new domain; github.io subdomain ranks worse than an own domain.
-- Parser tested on 6 synthetic layouts (US, UK, ISO, credit card, EU, trailing-minus DD-Mon-YY) only; real bank layouts will need fixes from user feedback.
+- Parser tested on 7 own layouts + 5 third-party benchmark statements (SG, US card, NL, HK, CA-French): 98/99 transactions. Real bank layouts will still need fixes from user feedback; scanned PDFs unsupported.
 - Competitive market (DocuClipper, BankStatementConverter, Bank Converter etc.).
 - Revenue figures in a public repo are public.
 
