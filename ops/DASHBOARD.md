@@ -1,9 +1,9 @@
 # StatementLocal — dashboard
-_Generated 2026-12-09T08:34:33.100Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-10T19:40:28.082Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
-| Day | 1 of 180 (179 left) |
+| Day | 2 of 180 (178 left) |
 | Phase | SELLING: site live with Stripe checkout + license worker; next: traffic (SEO, launch posts) |
 | Gross revenue (excl. tax) | $0 |
 | Refunds | $0 |
@@ -19,7 +19,7 @@ _Generated 2026-12-09T08:34:33.100Z from ops/state.json. Numbers come only from 
 | CAC | $0 (organic only) |
 | Run-rate projection at day 180 | $0 |
 | Owner time spent | 60 min |
-| Last sales sync | n/a (not measured yet) |
+| Last sales sync | 2026-12-10T19:38:20.773Z |
 
 ## Infrastructure
 - site: LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)

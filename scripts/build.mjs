@@ -1,12 +1,18 @@
 // Builds static guide pages, legal pages and sitemap into site/. Run: node scripts/build.mjs
 import fs from 'fs';
-const SITE_URL = (process.env.SITE_URL || 'https://example.com').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://example.com').replace(/\/$/, '').replace(/^https?:\/\/[^/]+/, h => h.toLowerCase());
 const guides = JSON.parse(fs.readFileSync('content/guides.json', 'utf8'));
 const SC = JSON.parse(fs.readFileSync('site.config.json', 'utf8'));
 const ANALYTICS_NOTE = SC.cfAnalyticsToken ? ' To count visits we use Cloudflare Web Analytics, which is cookieless and does not identify you; it never sees your files.' : '';
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const attr = s => esc(s).replace(/"/g, '&quot;');
+// Social previews (Reddit, Slack, X, iMessage...) and icon; image source: ops/launch/og-card.html
+const social = (title, desc, path) => `<meta property="og:type" content="website"><meta property="og:site_name" content="StatementLocal">`
+  + `<meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}">`
+  + `<meta property="og:url" content="${SITE_URL}/${path}"><meta property="og:image" content="${SITE_URL}/og.png">`
+  + `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
 const page = (title, desc, depth, body, path) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} | StatementLocal</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE_URL}/${path}">
+<title>${esc(title)} | StatementLocal</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE_URL}/${path}">${social(title, desc, path)}<link rel="icon" href="${'../'.repeat(depth)}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${'../'.repeat(depth)}css/style.css"><!--sl:head--><!--/sl:head--></head><body>
 <header class="top"><a class="logo" href="${'../'.repeat(depth)}">Statement<b>Local</b></a><nav><a href="${'../'.repeat(depth)}#pricing">Pricing</a><a href="${'../'.repeat(depth)}guides/">Guides</a></nav></header>
 <main><article>${body}</article></main><footer><p>© 2026 StatementLocal · <a href="${'../'.repeat(depth)}privacy.html">Privacy</a> · <a href="${'../'.repeat(depth)}terms.html">Terms</a></p></footer><!--sl:body--><!--/sl:body--></body></html>`;
@@ -29,7 +35,8 @@ fs.writeFileSync('site/terms.html', page('Terms of service', 'Terms for using St
 fs.writeFileSync('site/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${SITE_URL}/${u}</loc></url>`).join('')}</urlset>`);
 fs.writeFileSync('site/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 // Inject public site settings (analytics beacon, Search Console tag, support e-mail) into every page.
-const head = SC.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(SC.googleSiteVerification)}">` : '';
+const homeHead = `<link rel="canonical" href="${SITE_URL}/">${social('Bank statement PDF to CSV & Excel, without uploading it', 'Convert PDF bank statements to CSV, Excel, QIF or OFX in your browser. Your statement never leaves your computer. Free to try.', '')}<link rel="icon" href="favicon.svg" type="image/svg+xml">`;
+const head = homeHead + (SC.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(SC.googleSiteVerification)}">` : '');
 const body = SC.cfAnalyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: SC.cfAnalyticsToken })}'></script>` : '';
 const support = SC.supportEmail ? `<a href="mailto:${esc(SC.supportEmail)}">${esc(SC.supportEmail)}</a>` : 'us';
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'vendor' ? [] : walk(`${d}/${e.name}`)) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []);

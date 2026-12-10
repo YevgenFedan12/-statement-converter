@@ -18,8 +18,10 @@
     "visitors_30d": null,
     "conversion_rate": null,
     "cac_usd": 0,
-    "synced_at": null,
-    "parser_benchmark": "98/99 transactions on Bankstatemently Open Benchmark basic tier (2026-12-09)"
+    "synced_at": "2026-12-10T19:38:20.773Z",
+    "parser_benchmark": "98/99 transactions on Bankstatemently Open Benchmark basic tier (2026-12-09)",
+    "mrr_usd": 0,
+    "source": "stripe"
   },
   "infrastructure": {
     "site": "LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)",
