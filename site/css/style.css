@@ -53,3 +53,15 @@ article{max-width:760px}article h1{font-size:34px}
 button.link{background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;cursor:pointer;font:inherit}
 #result{margin-top:12px}
 .hero{margin-bottom:0}
+#rows td:first-child{white-space:nowrap}
+@media (max-width:600px){
+  .top{padding:14px 16px}
+  nav a{margin-left:14px;font-size:14px}
+  nav a[href="#how"]{display:none}
+  main{padding:0 16px}
+  .hero{padding-top:20px}
+  .drop{padding:32px 16px}
+  table{font-size:13px}
+  th,td{padding:6px 8px}
+  .license input{width:100%}
+}

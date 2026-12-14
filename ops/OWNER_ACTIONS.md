@@ -37,3 +37,10 @@ Cloudflare → Analytics & Logs → Web Analytics → Add a site → hostname �
 
 ## A8 — Support mailbox (5 min, $0) — NEXT
 A separate free mailbox (e.g. a new Gmail without the owner's name) for customer questions and refunds; send Claude the address. Optional: Stripe → Settings → Business → Public details → Support email = same address.
+
+## A9 — Optional: repo "About" box on GitHub (1 min, $0)
+Claude cannot change repository settings (proxy blocks it). github.com/YevgenFedan12/-statement-converter → gear icon next to "About":
+- Description: `Bank statement PDF to CSV, Excel, QIF and OFX — converted entirely in your browser, nothing uploaded.`
+- Website: `https://yevgenfedan12.github.io/-statement-converter/`
+- Topics: `bank-statement pdf-to-csv pdf-to-excel bank-statement-parser pdfjs qif ofx quickbooks xero ynab bookkeeping privacy`
+Unblocks: people searching GitHub for statement converters find the repo and the site.

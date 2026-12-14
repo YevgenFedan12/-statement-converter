@@ -1,9 +1,9 @@
 # StatementLocal — dashboard
-_Generated 2026-12-10T19:40:28.082Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-14T19:39:56.667Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
-| Day | 2 of 180 (178 left) |
+| Day | 6 of 180 (174 left) |
 | Phase | SELLING: site live with Stripe checkout + license worker; next: traffic (SEO, launch posts) |
 | Gross revenue (excl. tax) | $0 |
 | Refunds | $0 |
@@ -19,7 +19,7 @@ _Generated 2026-12-10T19:40:28.082Z from ops/state.json. Numbers come only from 
 | CAC | $0 (organic only) |
 | Run-rate projection at day 180 | $0 |
 | Owner time spent | 60 min |
-| Last sales sync | 2026-12-10T19:38:20.773Z |
+| Last sales sync | 2026-12-14T19:38:04.635Z |
 
 ## Infrastructure
 - site: LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)
@@ -40,6 +40,7 @@ _Generated 2026-12-10T19:40:28.082Z from ops/state.json. Numbers come only from 
 - Parser tested on 7 own layouts + 5 third-party benchmark statements (SG, US card, NL, HK, CA-French): 98/99 transactions. Real bank layouts will still need fixes from user feedback; scanned PDFs unsupported.
 - Competitive market (DocuClipper, BankStatementConverter, Bank Converter etc.).
 - Revenue figures in a public repo are public.
+- Positioning not unique: at least one other in-browser, privacy-first converter exists (Peerlist 'local bank statement converter', seen 2026-12-14), plus many app-store converters. Win on parser quality, formats and price.
 
 ## Open owner actions
 A6 Search Console, A7 analytics token, A8 support mailbox, A5 launch posts (after A6-A8), A4 domain (deferred) — see ops/OWNER_ACTIONS.md

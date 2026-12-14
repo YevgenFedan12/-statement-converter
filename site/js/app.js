@@ -101,7 +101,7 @@ function status(t, err) { const s = $('#status'); s.textContent = t; s.className
 function render() {
   const rows = state.rows;
   $('#result').hidden = !rows.length;
-  if (!rows.length) { if (!$('#status').classList.contains('err')) status('No transactions found. If your statement uses an unusual layout, email it to us with numbers redacted and we will add support.', true); return; }
+  if (!rows.length) { if (!$('#status').classList.contains('err')) status('No transactions found. If your statement uses an unusual layout, see “Which banks are supported?” in the FAQ below to tell us about it.', true); return; }
   const debits = rows.reduce((a, r) => a + (r.amount < 0 ? -r.amount : 0), 0), credits = rows.reduce((a, r) => a + (r.amount > 0 ? r.amount : 0), 0);
   status(`Found ${rows.length} transactions · money in ${credits.toFixed(2)} · money out ${debits.toFixed(2)}. Check the table, edit any cell, then export.`);
   const tb = $('#rows'); tb.innerHTML = '';

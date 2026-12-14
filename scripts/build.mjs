@@ -38,7 +38,10 @@ fs.writeFileSync('site/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE_UR
 const homeHead = `<link rel="canonical" href="${SITE_URL}/">${social('Bank statement PDF to CSV & Excel, without uploading it', 'Convert PDF bank statements to CSV, Excel, QIF or OFX in your browser. Your statement never leaves your computer. Free to try.', '')}<link rel="icon" href="favicon.svg" type="image/svg+xml">`;
 const head = homeHead + (SC.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(SC.googleSiteVerification)}">` : '');
 const body = SC.cfAnalyticsToken ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: SC.cfAnalyticsToken })}'></script>` : '';
-const support = SC.supportEmail ? `<a href="mailto:${esc(SC.supportEmail)}">${esc(SC.supportEmail)}</a>` : 'us';
+const ISSUES = 'https://github.com/YevgenFedan12/-statement-converter/issues';
+const support = SC.supportEmail
+  ? `email <a href="mailto:${esc(SC.supportEmail)}">${esc(SC.supportEmail)}</a> the bank name and a copy with the numbers redacted`
+  : `<a href="${ISSUES}">open an issue</a> with the bank name and what went wrong (please don't attach real statements)`;
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? (e.name === 'vendor' ? [] : walk(`${d}/${e.name}`)) : e.name.endsWith('.html') ? [`${d}/${e.name}`] : []);
 for (const f of walk('site')) {
   let h = fs.readFileSync(f, 'utf8');

@@ -18,10 +18,12 @@
     "visitors_30d": null,
     "conversion_rate": null,
     "cac_usd": 0,
-    "synced_at": "2026-12-10T19:38:20.773Z",
+    "synced_at": "2026-12-14T19:38:04.635Z",
     "parser_benchmark": "98/99 transactions on Bankstatemently Open Benchmark basic tier (2026-12-09)",
     "mrr_usd": 0,
-    "source": "stripe"
+    "source": "stripe",
+    "checkout_sessions_started_since_launch": 0,
+    "indexed": "not found in web search yet (2026-12-14); Bing notified via IndexNow 2026-12-10"
   },
   "infrastructure": {
     "site": "LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)",
@@ -61,7 +63,8 @@
     "No traffic yet: SEO takes 2-4 months to rank a new domain; github.io subdomain ranks worse than an own domain.",
     "Parser tested on 7 own layouts + 5 third-party benchmark statements (SG, US card, NL, HK, CA-French): 98/99 transactions. Real bank layouts will still need fixes from user feedback; scanned PDFs unsupported.",
     "Competitive market (DocuClipper, BankStatementConverter, Bank Converter etc.).",
-    "Revenue figures in a public repo are public."
+    "Revenue figures in a public repo are public.",
+    "Positioning not unique: at least one other in-browser, privacy-first converter exists (Peerlist 'local bank statement converter', seen 2026-12-14), plus many app-store converters. Win on parser quality, formats and price."
   ],
   "owner_actions_open": [
     "A6 Search Console",
