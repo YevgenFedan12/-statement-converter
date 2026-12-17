@@ -1,9 +1,9 @@
 # StatementLocal — dashboard
-_Generated 2026-12-14T19:39:56.667Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-17T19:41:27.956Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
-| Day | 6 of 180 (174 left) |
+| Day | 9 of 180 (171 left) |
 | Phase | SELLING: site live with Stripe checkout + license worker; next: traffic (SEO, launch posts) |
 | Gross revenue (excl. tax) | $0 |
 | Refunds | $0 |
@@ -19,7 +19,7 @@ _Generated 2026-12-14T19:39:56.667Z from ops/state.json. Numbers come only from 
 | CAC | $0 (organic only) |
 | Run-rate projection at day 180 | $0 |
 | Owner time spent | 60 min |
-| Last sales sync | 2026-12-14T19:38:04.635Z |
+| Last sales sync | 2026-12-17T19:37:57.435Z |
 
 ## Infrastructure
 - site: LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)
@@ -34,6 +34,7 @@ _Generated 2026-12-14T19:39:56.667Z from ops/state.json. Numbers come only from 
 - E2 Pricing: $19/mo vs $99 lifetime launch deal — first 10 orders split; switch default if lifetime > 70% — **live, waiting for first orders**
 - E3 Free tier: 2 exports/day, 5 pages — free->paid conversion >= 2% of activated users — **waiting for analytics**
 - E4 Launch posts: HN, r/SideProject, Indie Hackers, PH, directories — visitors, sample-button clicks, first orders within 14 days of first post — **kit ready, waiting for owner (A5)**
+- E5 Localized guides FR/NL/DE (lower-competition queries) — impressions/clicks once Search Console or Bing data exists — **live 2026-12-17**
 
 ## Risks
 - No traffic yet: SEO takes 2-4 months to rank a new domain; github.io subdomain ranks worse than an own domain.

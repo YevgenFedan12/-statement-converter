@@ -29,7 +29,8 @@ const DATE_RES = [
   // 2026-01-31
   { re: /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?![\d])/, f: m => [+m[1], +m[2], +m[3]] },
   // 01/31/2026, 31/01/26, 01-31, 1.31.2026
-  { re: /^(\d{1,2})[-/.](\d{1,2})(?:[-/.](\d{4}|\d{2}))?(?![\d.,/])/, f: m => [m[3] ? yr(m[3]) : null, +m[1], +m[2]], ambiguous: true },
+  // German statements print "02.03." (trailing dot, no year)
+  { re: /^(\d{1,2})([-/.])(\d{1,2})(?:\2(\d{4}|\d{2})(?![\d.,/])|\.(?=\s|$)|(?![\d.,/]))/, f: m => [m[4] ? yr(m[4]) : null, +m[1], +m[3]], ambiguous: true, dot: m => m[2] === '.' },
   // 31 Jan 2026, 31 Jan, 31-Jan-26, 1. Mai 2025, 02 janv. 25
   { re: new RegExp(`^(\\d{1,2})\\.?[ -]([${L}]{3,12})\\.?(?:[ ,-]+(\\d{4}|\\d{2})(?![\\d.,]))?(?![${L}])`), f: m => monthOf(m[2]) ? [m[3] ? yr(m[3]) : null, monthOf(m[2]), +m[1]] : null },
   // Jan 31, 2026 / Jan 31 / January 31 (English only: month-first is an English convention)
@@ -46,7 +47,7 @@ function validDate([y, a, b], ambiguous) {
 
 const CUR = '(?:[$£€¥₹]|[A-Z]{3})';
 const NUM = `(?:\\d{1,3}(?:[.,\\s']\\d{3})+[.,]\\d{2}|\\d+[.,]\\d{2})`;
-const AMOUNT_RE = new RegExp(`^\\(?[-+]?\\s?(?:${CUR}\\s?)?[-+]?\\s?${NUM}\\)?(?:\\s?${CUR})?(?:\\s?(?:CR|DR|-|\\+))?$`, 'i');
+const AMOUNT_RE = new RegExp(`^\\(?[-+]?\\s?(?:${CUR}\\s?)?[-+]?\\s?${NUM}\\)?(?:\\s?${CUR})?(?:\\s?(?:CR|DR|S|H|-|\\+))?$`, 'i');
 const CUR_RE = /[$£€¥₹]|\b[A-Z]{3}\b/g;
 
 export function parseAmount(s) {
@@ -54,8 +55,8 @@ export function parseAmount(s) {
   let t = String(s).trim();
   if (!AMOUNT_RE.test(t)) return null;
   let neg = false;
-  if (/\s?DR$/i.test(t)) { neg = true; t = t.replace(/\s?DR$/i, ''); }
-  else if (/\s?CR$/i.test(t)) { t = t.replace(/\s?CR$/i, ''); }
+  if (/\s?(DR|S)$/i.test(t)) { neg = true; t = t.replace(/\s?(DR|S)$/i, ''); }
+  else if (/\s?(CR|H)$/i.test(t)) { t = t.replace(/\s?(CR|H)$/i, ''); }
   t = t.replace(CUR_RE, '').trim();
   if (/^\(.*\)$/.test(t)) { neg = true; t = t.slice(1, -1).trim(); }
   if (/-$/.test(t)) { neg = true; t = t.slice(0, -1).trim(); }
@@ -80,7 +81,7 @@ export function matchDate(s) {
     if (m) {
       const parts = d.f(m);
       if (!parts || !validDate(parts, d.ambiguous)) continue;
-      return { raw: m[0], parts, ambiguous: !!d.ambiguous, rest: t.slice(m[0].length).trim() };
+      return { raw: m[0], parts, ambiguous: !!d.ambiguous, dot: d.dot ? d.dot(m) : false, rest: t.slice(m[0].length).trim() };
     }
   }
   return null;
@@ -116,7 +117,7 @@ const HEADER_KEYS = {
   balance: /\b(balance|running balance|solde|saldo|kontostand)\b/i,
   amount: /^\s*(amount|bedrag|montant|betrag|importe|importo|kwota|valor)\b/i,
 };
-const DATE_HEAD = /^((trans(action)?|posting|value|booking|interest)\.? )?(date|datum|fecha|data)\b/i;
+const DATE_HEAD = /^((trans(action)?|posting|value|booking|interest)\.? )?(date|datum|fecha|data)\b|^(buchungstag|bu-tag|buchung|valuta|wert)\b/i;
 
 function findHeader(lines) {
   for (const l of lines) {
@@ -138,8 +139,8 @@ function findHeader(lines) {
   return null;
 }
 
-const SKIP_RE = /\b(opening balance|closing balance|balance (brought|carried) forward|beginning balance|ending balance|previous balance|new balance|total|subtotal|page \d+|solde (d'ouverture|de fermeture|report[ée]|pr[ée]c[ée]dent|initial|final)|nouveau solde|saldo (inicial|final|anterior|actual)|beginsaldo|eindsaldo|anfangssaldo|endsaldo|alter kontostand|neuer kontostand|totaal|totale|summe|razem)\b/i;
-const OPENING_RE = /\b(opening balance|beginning balance|balance brought forward|brought forward|previous balance|starting balance|solde (d'ouverture|report[ée]|pr[ée]c[ée]dent|initial)|saldo (inicial|anterior)|beginsaldo|anfangssaldo|alter kontostand|saldo pocz[ąa]tkowe)\b/i;
+const SKIP_RE = /\b(opening balance|closing balance|balance (brought|carried) forward|beginning balance|ending balance|previous balance|new balance|total|subtotal|page \d+|solde (d'ouverture|de fermeture|report[ée]|pr[ée]c[ée]dent|initial|final)|nouveau solde|saldo (inicial|final|anterior|actual)|beginsaldo|eindsaldo|anfangssaldo|endsaldo|alter kontostand|neuer kontostand|kontostand (am|vom)|totaal|totale|summe|razem)\b/i;
+const OPENING_RE = /\b(opening balance|beginning balance|balance brought forward|brought forward|previous balance|starting balance|solde (d'ouverture|report[ée]|pr[ée]c[ée]dent|initial)|saldo (inicial|anterior)|beginsaldo|anfangssaldo|alter kontostand|kontostand (am|vom)|saldo pocz[ąa]tkowe)\b/i;
 
 const CARD_RE = /\b(credit card|card statement|minimum payment|payment due date|credit limit|available credit)\b/i;
 
@@ -177,7 +178,7 @@ export function parseStatement(pages, opts = {}) {
       let suffix = '', end = l.cells.length;
       for (let i = l.cells.length - 1; i >= 0; i--) {
         const cs = l.cells[i].str;
-        if (/^(CR|DR)$/i.test(cs) && i === l.cells.length - 1) { suffix = ' ' + cs.toUpperCase(); continue; }
+        if (/^(CR|DR|S|H)$/i.test(cs) && i === l.cells.length - 1) { suffix = ' ' + cs.toUpperCase(); continue; }
         const v = parseAmount(cs + (amounts.length ? '' : suffix));
         if (v == null) break;
         const marked = /\(|CR\b|-\s*$|^\s*-/i.test(cs + (amounts.length ? '' : suffix));
@@ -311,20 +312,25 @@ function inferSignsFromBalance(rows, opening) {
 }
 
 function guessDayFirst(raw) {
-  let dayFirst = 0, monthFirst = 0;
+  let dayFirst = 0, monthFirst = 0, amb = 0, dots = 0;
   for (const r of raw) {
     if (!r.date.ambiguous) continue;
     const [, a, b] = r.date.parts;
+    amb++; if (r.date.dot) dots++;
     if (a > 12) dayFirst++;
     if (b > 12) monthFirst++;
   }
-  return dayFirst > monthFirst;
+  if (dayFirst !== monthFirst) return dayFirst > monthFirst;
+  return amb > 0 && dots > amb / 2; // 01.02.2026 is 1 February wherever dots are used
 }
 
-export function toCSV(rows) {
-  const esc = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+// opts.decimalComma: Excel in comma-decimal locales (DE, FR, NL, ...) expects ";" between fields and "1234,56".
+export function toCSV(rows, opts = {}) {
+  const sep = opts.decimalComma ? ';' : ',';
+  const num = v => v == null ? '' : opts.decimalComma ? Number(v).toFixed(2).replace('.', ',') : String(v);
+  const esc = v => { const s = v == null ? '' : String(v); return new RegExp(`["${sep}\\n]`).test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const head = ['Date', 'Description', 'Debit', 'Credit', 'Amount', 'Balance'];
-  return [head.join(','), ...rows.map(r => [r.date, r.description, r.debit, r.credit, r.amount, r.balance].map(esc).join(','))].join('\r\n');
+  return [head.join(sep), ...rows.map(r => [r.date, r.description, num(r.debit), num(r.credit), num(r.amount), num(r.balance)].map(esc).join(sep))].join('\r\n');
 }
 
 export function toQIF(rows) {

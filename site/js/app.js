@@ -129,7 +129,7 @@ function exportAs(fmt) {
   if (pro && !isPro()) return openPricing(`${fmt.toUpperCase()} export is a Pro feature.`);
   if (!canExport()) return openPricing('You have used today\'s free exports.');
   const n = state.name;
-  if (fmt === 'csv') download(n + '.csv', '﻿' + toCSV(state.rows), 'text/csv');
+  if (fmt === 'csv') download(n + '.csv', '﻿' + toCSV(state.rows, { decimalComma: (1.5).toLocaleString().includes(',') }), 'text/csv');
   if (fmt === 'qif') download(n + '.qif', toQIF(state.rows), 'application/qif');
   if (fmt === 'ofx') download(n + '.ofx', toOFX(state.rows), 'application/x-ofx');
   if (fmt === 'xlsx') {

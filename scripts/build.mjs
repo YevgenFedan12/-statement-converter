@@ -11,19 +11,26 @@ const social = (title, desc, path) => `<meta property="og:type" content="website
   + `<meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(desc)}">`
   + `<meta property="og:url" content="${SITE_URL}/${path}"><meta property="og:image" content="${SITE_URL}/og.png">`
   + `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
-const page = (title, desc, depth, body, path) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+const page = (title, desc, depth, body, path, lang = 'en') => `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | StatementLocal</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE_URL}/${path}">${social(title, desc, path)}<link rel="icon" href="${'../'.repeat(depth)}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${'../'.repeat(depth)}css/style.css"><!--sl:head--><!--/sl:head--></head><body>
 <header class="top"><a class="logo" href="${'../'.repeat(depth)}">Statement<b>Local</b></a><nav><a href="${'../'.repeat(depth)}#pricing">Pricing</a><a href="${'../'.repeat(depth)}guides/">Guides</a></nav></header>
 <main><article>${body}</article></main><footer><p>© 2026 StatementLocal · <a href="${'../'.repeat(depth)}privacy.html">Privacy</a> · <a href="${'../'.repeat(depth)}terms.html">Terms</a></p></footer><!--sl:body--><!--/sl:body--></body></html>`;
-const cta = d => `<div class="cta"><strong>Convert your statement now.</strong> Free, private, runs in your browser. <a class="btn" href="${'../'.repeat(d)}">Open the converter</a></div>`;
+const CTA = {
+  en: ['Convert your statement now.', 'Free, private, runs in your browser.', 'Open the converter'],
+  fr: ['Convertissez votre relevé maintenant.', 'Gratuit, privé, directement dans votre navigateur (interface en anglais).', 'Ouvrir le convertisseur'],
+  nl: ['Zet uw afschrift nu om.', 'Gratis, privé, rechtstreeks in uw browser (interface in het Engels).', 'Open de converter'],
+  de: ['Jetzt Kontoauszug umwandeln.', 'Kostenlos, privat, direkt im Browser (Oberfläche auf Englisch).', 'Konverter öffnen'],
+};
+const cta = (d, lang = 'en') => { const [a, b, c] = CTA[lang] || CTA.en; return `<div class="cta"><strong>${a}</strong> ${b} <a class="btn" href="${'../'.repeat(d)}">${c}</a></div>`; };
 fs.mkdirSync('site/guides', { recursive: true });
 const urls = ['', 'guides/', 'privacy.html', 'terms.html'];
 for (const g of guides) {
   fs.mkdirSync(`site/guides/${g.slug}`, { recursive: true });
-  const related = guides.filter(o => o.slug !== g.slug).slice(0, 5).map(o => `<li><a href="../${o.slug}/">${esc(o.title)}</a></li>`).join('');
-  const body = `<h1>${esc(g.title)}</h1>${g.body.map(p => `<p>${esc(p)}</p>`).join('')}${cta(2)}<h2>Related guides</h2><ul>${related}</ul>`;
-  fs.writeFileSync(`site/guides/${g.slug}/index.html`, page(g.title, g.body[0].slice(0, 155), 2, body, `guides/${g.slug}/`));
+  const lang = g.lang || 'en';
+  const related = guides.filter(o => o.slug !== g.slug && (o.lang || 'en') === 'en').slice(0, 5).map(o => `<li><a href="../${o.slug}/">${esc(o.title)}</a></li>`).join('');
+  const body = `<h1>${esc(g.title)}</h1>${g.body.map(p => `<p>${esc(p)}</p>`).join('')}${cta(2, lang)}<h2>${lang === 'en' ? 'Related guides' : 'Guides (English)'}</h2><ul>${related}</ul>`;
+  fs.writeFileSync(`site/guides/${g.slug}/index.html`, page(g.title, g.body[0].slice(0, 155), 2, body, `guides/${g.slug}/`, lang));
   urls.push(`guides/${g.slug}/`);
 }
 fs.writeFileSync('site/guides/index.html', page('Guides: bank statements to spreadsheets', 'How to convert PDF bank statements to Excel, CSV, QuickBooks, Xero and more, privately.', 1,

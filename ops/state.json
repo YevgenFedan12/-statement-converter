@@ -18,12 +18,13 @@
     "visitors_30d": null,
     "conversion_rate": null,
     "cac_usd": 0,
-    "synced_at": "2026-12-14T19:38:04.635Z",
+    "synced_at": "2026-12-17T19:37:57.435Z",
     "parser_benchmark": "98/99 transactions on Bankstatemently Open Benchmark basic tier (2026-12-09)",
     "mrr_usd": 0,
     "source": "stripe",
     "checkout_sessions_started_since_launch": 0,
-    "indexed": "not found in web search yet (2026-12-14); Bing notified via IndexNow 2026-12-10"
+    "indexed": "not checked this run; Bing notified via IndexNow on each push",
+    "github_repo_views_14d": 1
   },
   "infrastructure": {
     "site": "LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)",
@@ -57,6 +58,12 @@
       "name": "Launch posts: HN, r/SideProject, Indie Hackers, PH, directories",
       "metric": "visitors, sample-button clicks, first orders within 14 days of first post",
       "status": "kit ready, waiting for owner (A5)"
+    },
+    {
+      "id": "E5",
+      "name": "Localized guides FR/NL/DE (lower-competition queries)",
+      "metric": "impressions/clicks once Search Console or Bing data exists",
+      "status": "live 2026-12-17"
     }
   ],
   "risks": [

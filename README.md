@@ -10,8 +10,10 @@ Drop a PDF bank or credit card statement and get a clean table you can export as
 
 ## What the parser handles
 - Dates: MM/DD and DD/MM (detected per statement), 31.01.2026, ISO, "31 Jan 2026", month names in English, French, Dutch, German, Spanish, Italian, Portuguese and Polish, and dates without a year (taken from the statement period).
-- Amounts: 1,234.56 · 1.234,56 · 1 234,56, currency symbols or codes, CR/DR markers, brackets and trailing minus signs.
+- Amounts: 1,234.56 · 1.234,56 · 1 234,56, currency symbols or codes, CR/DR and German S/H markers, brackets and trailing minus signs.
 - Layouts: separate debit/credit columns, a single signed amount column, running balances (used to check and recover signs), descriptions that wrap onto a second line, credit card statements with two dates per line.
+- CSV export follows the browser's locale: `;` and decimal commas where Excel expects them (DE, FR, NL...).
+- Guides in French, Dutch and German live under `site/guides/` (built from `content/guides.json`).
 - Not yet: scanned PDFs (they have no text layer and need OCR).
 
 Every change runs `tests/parser.test.mjs` (own fixtures and year-boundary cases) and `tests/benchmark.test.mjs`, which checks five statements from the public [Bankstatemently Open Benchmark](https://github.com/bankstatemently/bank-statement-parsing-benchmark) (Singapore, US credit card, Netherlands, Hong Kong, Canada in French): 98 of 99 transactions are extracted.

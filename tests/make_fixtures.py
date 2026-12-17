@@ -111,3 +111,46 @@ def trail(path, n=40):
         if y<80: c.showPage(); y=700; header()
     c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
 trail("tests/fixture_trail.pdf"); print("ok3")
+
+# --- German layouts ---
+DE_DESCS=[("LASTSCHRIFT","REWE Markt GmbH"),("KARTENZAHLUNG","EDEKA Center"),("GUTSCHRIFT","Gehalt Musterfirma GmbH"),("DAUERAUFTRAG","Miete Wohnung"),
+          ("UEBERWEISUNG","Stadtwerke Strom"),("LASTSCHRIFT","Telekom Deutschland"),("BARGELDAUSZAHLUNG","Geldautomat Hauptstr."),("GUTSCHRIFT","Erstattung Versicherung")]
+def deu(v): s=f"{abs(v):,.2f}".replace(",","X").replace(".",",").replace("X","."); return s
+# 1) Buchungstag | Valuta | Verwendungszweck | Betrag (EUR) signed, DD.MM.YYYY, 2nd description line, Kontostand
+def de(path, n=36):
+    random.seed(11); c=canvas.Canvas(path,pagesize=A4); exp=[]; y=700; bal=4345.67
+    def header():
+        c.setFont("Helvetica",9); c.drawString(40,780,"Kontoauszug Girokonto - Beispielbank (fiktiv)")
+        c.drawString(40,766,"Kontostand am 01.03.2026: 4.345,67 EUR"); c.setFont("Helvetica-Bold",9)
+        for x,t in [(40,"Buchungstag"),(105,"Valuta"),(160,"Verwendungszweck")]: c.drawString(x,730,t)
+        c.drawRightString(470,730,"Betrag (EUR)"); c.drawRightString(555,730,"Saldo"); c.setFont("Helvetica",9)
+    header()
+    for i in range(n):
+        k,who=DE_DESCS[i%len(DE_DESCS)]; day=1+i%28
+        amt=round(random.uniform(900,2800),2) if k=="GUTSCHRIFT" else -round(random.uniform(5,400),2); bal=round(bal+amt,2)
+        c.drawString(40,y,f"{day:02d}.03.2026"); c.drawString(105,y,f"{day:02d}.03.2026"); c.drawString(160,y,k)
+        c.drawRightString(470,y,("-" if amt<0 else "")+deu(amt)); c.drawRightString(555,y,("-" if bal<0 else "")+deu(bal))
+        y-=11; c.drawString(160,y,who)
+        exp.append({"date":f"2026-03-{day:02d}","description":f"{k} {who}","amount":amt,"balance":bal}); y-=14
+        if y<80: c.showPage(); y=700; header()
+    c.drawString(160,y-4,f"Kontostand am 31.03.2026: {deu(bal)} EUR"); c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
+# 2) Bu-Tag | Wert | Vorgang | Betrag with S/H suffix, DD.MM. dates without year, Alter/Neuer Kontostand
+def deh(path, n=30):
+    random.seed(12); c=canvas.Canvas(path,pagesize=A4); exp=[]; y=700; bal=1210.40
+    def header():
+        c.setFont("Helvetica",9); c.drawString(40,780,"Kontoauszug Nr. 3/2026 - Beispiel Volks- und Raiffeisenbank (fiktiv)")
+        c.setFont("Helvetica-Bold",9)
+        for x,t in [(40,"Bu-Tag"),(85,"Wert"),(130,"Vorgang")]: c.drawString(x,730,t)
+        c.drawRightString(540,730,"Betrag EUR"); c.setFont("Helvetica",9)
+    header(); c.drawString(130,712,"Alter Kontostand vom 28.02.2026"); c.drawRightString(540,712,deu(bal)+" H"); y=698
+    for i in range(n):
+        k,who=DE_DESCS[(i*3)%len(DE_DESCS)]; day=2+i%27
+        amt=round(random.uniform(5,700),2)*(1 if k=="GUTSCHRIFT" else -1); bal=round(bal+amt,2)
+        c.drawString(40,y,f"{day:02d}.03."); c.drawString(85,y,f"{day:02d}.03."); c.drawString(130,y,f"{k} {who}")
+        c.drawRightString(540,y,deu(amt)+(" S" if amt<0 else " H"))
+        exp.append({"date":f"2026-03-{day:02d}","description":f"{k} {who}","amount":amt,"balance":None}); y-=14
+        if y<80: c.showPage(); y=700; header()
+    c.drawString(130,y-4,"Neuer Kontostand vom 31.03.2026"); c.drawRightString(540,y-4,deu(bal)+" H")
+    c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
+from reportlab.lib.pagesizes import A4
+de("tests/fixture_de.pdf"); deh("tests/fixture_deh.pdf"); print("ok4")

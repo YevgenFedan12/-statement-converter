@@ -17,7 +17,8 @@ Rules: never invent metrics, reviews, testimonials or bank compatibility claims.
 - [ ] Next fixtures: Australian layouts, multi-account statements.
 - [x] Tool guides: YNAB, GnuCash, Wave, Zoho Books, FreshBooks, Numbers, EU statements.
 - [ ] More tool guides: Sage, Quicken (check current import rules first), Excel Power Query.
-- [ ] Country pages (Canada, Australia, India, EU) once number/date formats are covered by tests.
+- [x] German layouts (DD.MM. dates, S/H markers, Buchungstag/Valuta) in fixtures; locale-aware CSV (';' + decimal comma); FR/NL/DE guides.
+- [ ] Country pages (Canada, Australia, India) once number/date formats are covered by tests.
 - [x] Analytics/Search Console/support e-mail wiring: set values in site.config.json (public, non-secret), build injects them. Waiting for owner values (A6, A7).
 - [x] Launch kit: ops/launch/LAUNCH_KIT.md + media (screenshots, demo video) from the fictional sample statement.
 - [x] Social preview card (og.png from ops/launch/og-card.html), favicon, canonical; IndexNow on pushes.

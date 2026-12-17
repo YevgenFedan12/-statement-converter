@@ -185,5 +185,47 @@
    "Convert the statement in your browser with StatementLocal instead, download the CSV and open it with Numbers or Excel. Columns arrive split into Date, Description, Debit, Credit, Amount and Balance.",
    "Because conversion runs locally in Safari, Chrome or Firefox, nothing is uploaded."
   ]
+ },
+ {
+  "slug": "releve-bancaire-pdf-en-excel",
+  "lang": "fr",
+  "kw": "convertir relevé bancaire pdf en excel",
+  "title": "Convertir un relevé bancaire PDF en Excel ou CSV, sans l'envoyer en ligne",
+  "body": [
+   "Votre banque fournit le relevé en PDF, mais pour suivre vos dépenses, préparer votre déclaration ou l'importer dans un logiciel de comptabilité, il vous faut un tableau. StatementLocal convertit le relevé PDF en CSV ou en Excel directement dans votre navigateur : le fichier n'est jamais envoyé sur un serveur.",
+   "Comment faire : téléchargez le relevé depuis votre banque en ligne (un PDF contenant du texte, pas une photo ni un scan). Ouvrez le convertisseur, déposez le fichier dans la zone « Drop PDF statements here », vérifiez le tableau (date, libellé, montant, solde), puis cliquez sur « Download CSV » ou « Excel (.xlsx) ». L'interface est en anglais, mais il n'y a que ces trois étapes.",
+   "Formats reconnus : dates comme « 02 janv. 25 », « 15 mars 2026 » ou « 31/01/2026 » ; montants comme « 1 234,56 € » ou « 1 234,56 $ » ; colonnes séparées Débits et Crédits avec un Solde, ou une seule colonne de montants. Si l'année n'est pas imprimée sur chaque ligne, elle est reprise de la période du relevé. Chaque modification du convertisseur est testée, notamment sur un relevé canadien en français issu d'un jeu de test public.",
+   "Excel en français : si votre navigateur est réglé en français, le fichier CSV utilise le point-virgule entre les colonnes et la virgule décimale, comme l'attend Excel. Vous pouvez aussi choisir l'export Excel (.xlsx), qui s'ouvre partout sans réglage.",
+   "Confidentialité et limites : le PDF est lu par pdf.js dans l'onglet de votre navigateur. Une fois la page chargée, vous pouvez couper la connexion et la conversion fonctionne toujours. Les relevés scannés (images sans texte) ne sont pas encore pris en charge. Comparez toujours les totaux avec votre relevé avant de les utiliser pour votre comptabilité ou vos impôts.",
+   "Tarifs : gratuit pour 2 exports CSV par jour et les 5 premières pages d'un relevé. L'offre Pro (19 $ par mois) ajoute Excel, QIF et OFX, la conversion de plusieurs fichiers à la fois et un nombre de pages illimité."
+  ]
+ },
+ {
+  "slug": "rekeningafschrift-pdf-naar-excel",
+  "lang": "nl",
+  "kw": "rekeningafschrift pdf naar excel",
+  "title": "Rekeningafschrift (PDF) omzetten naar Excel of CSV, zonder te uploaden",
+  "body": [
+   "Uw bank levert het rekeningafschrift als PDF, maar voor een budgetoverzicht, uw belastingaangifte of boekhoudsoftware heeft u een tabel nodig. StatementLocal zet het PDF-afschrift om naar CSV of Excel, rechtstreeks in uw browser: het bestand wordt nergens naartoe gestuurd.",
+   "Zo werkt het: download het afschrift in internetbankieren (een PDF met tekst, geen foto of scan). Open de converter, sleep het bestand naar het vak „Drop PDF statements here”, controleer de tabel (datum, omschrijving, bedrag, saldo) en klik op „Download CSV” of „Excel (.xlsx)”. De interface is in het Engels, maar het zijn maar drie stappen.",
+   "Herkende notaties: datums als „1 mei”, „01.05.2025” of „31-01-2026”; bedragen als „-218,55 €” of „1.234,56”; een tegenrekening (IBAN) op een tweede regel wordt bij de omschrijving gevoegd. Staat het jaar niet bij elke regel, dan wordt het uit de periode van het afschrift gehaald. De converter wordt bij elke wijziging getest, onder andere op een Nederlands afschrift uit een openbare testset.",
+   "Excel in het Nederlands: staat uw browser op Nederlands, dan gebruikt het CSV-bestand puntkomma's tussen de kolommen en een decimale komma, zoals Excel dat verwacht. U kunt ook de Excel-export (.xlsx) kiezen; die opent overal zonder instellingen.",
+   "Privacy en beperkingen: de PDF wordt door pdf.js in uw browsertabblad gelezen. Is de pagina eenmaal geladen, dan kunt u de verbinding verbreken en werkt het omzetten nog steeds. Gescande afschriften (afbeeldingen zonder tekst) worden nog niet ondersteund. Vergelijk de totalen altijd met uw afschrift voordat u ze voor uw administratie of belasting gebruikt.",
+   "Prijzen: gratis voor 2 CSV-exports per dag en de eerste 5 pagina's van een afschrift. Pro (19 $ per maand) voegt Excel, QIF en OFX toe, meerdere bestanden tegelijk en onbeperkt aantal pagina's."
+  ]
+ },
+ {
+  "slug": "kontoauszug-pdf-in-excel",
+  "lang": "de",
+  "kw": "kontoauszug pdf in excel umwandeln",
+  "title": "Kontoauszug als PDF in Excel oder CSV umwandeln, ohne Upload",
+  "body": [
+   "Ihre Bank stellt den Kontoauszug als PDF bereit, für Haushaltsbuch, Steuererklärung oder Buchhaltung brauchen Sie aber eine Tabelle. StatementLocal wandelt den PDF-Kontoauszug direkt im Browser in CSV oder Excel um: Die Datei wird nicht hochgeladen.",
+   "So geht es: Laden Sie den Auszug im Online-Banking als PDF herunter (ein PDF mit Text, kein Foto oder Scan). Öffnen Sie den Konverter, ziehen Sie die Datei in das Feld „Drop PDF statements here“, prüfen Sie die Tabelle (Datum, Text, Betrag, Saldo) und klicken Sie auf „Download CSV“ oder „Excel (.xlsx)“. Die Oberfläche ist auf Englisch, es sind aber nur drei Schritte.",
+   "Erkannte Formate: Datumsangaben wie „02.03.2026“ oder „02.03.“ (das Jahr wird dann aus dem Auszugszeitraum übernommen); Beträge wie „-45,90“, „1.234,56 €“ oder mit „S“ (Soll) und „H“ (Haben); Buchungstag und Valuta in getrennten Spalten; ein Verwendungszweck über zwei Zeilen; „Alter Kontostand“ als Anfangssaldo. Bei jeder Änderung wird mit deutschen Beispiel-Layouts (fiktive Auszüge) und einem öffentlichen Testdatensatz internationaler Kontoauszüge getestet.",
+   "Excel auf Deutsch: Ist Ihr Browser auf Deutsch eingestellt, verwendet die CSV-Datei Semikolons zwischen den Spalten und ein Dezimalkomma, so wie ein deutsches Excel es erwartet. Alternativ öffnet sich der Excel-Export (.xlsx) überall ohne Einstellungen.",
+   "Datenschutz und Grenzen: Das PDF wird von pdf.js im Browser-Tab gelesen. Ist die Seite einmal geladen, können Sie die Internetverbindung trennen und die Umwandlung funktioniert weiter. Gescannte Auszüge (Bilder ohne Text) werden noch nicht unterstützt. Vergleichen Sie die Summen immer mit dem Original, bevor Sie sie für Buchhaltung oder Steuer verwenden.",
+   "Preise: kostenlos für 2 CSV-Exporte pro Tag und die ersten 5 Seiten eines Auszugs. Pro (19 $ pro Monat) bietet Excel, QIF und OFX, mehrere Dateien auf einmal und unbegrenzte Seitenzahl."
+  ]
  }
 ]
