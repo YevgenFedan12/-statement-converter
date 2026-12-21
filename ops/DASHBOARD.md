@@ -1,5 +1,5 @@
 # StatementLocal — dashboard
-_Generated 2026-12-21T08:43:08.437Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
+_Generated 2026-12-21T19:38:44.288Z from ops/state.json. Numbers come only from connected systems; "n/a" means not measured._
 
 | Metric | Value |
 |---|---|
@@ -19,7 +19,7 @@ _Generated 2026-12-21T08:43:08.437Z from ops/state.json. Numbers come only from 
 | CAC | $0 (organic only) |
 | Run-rate projection at day 180 | $0 |
 | Owner time spent | 60 min |
-| Last sales sync | 2026-12-21T08:42:17.844Z |
+| Last sales sync | 2026-12-21T19:37:48.527Z |
 
 ## Infrastructure
 - site: LIVE: https://yevgenfedan12.github.io/-statement-converter/ (CI smoke test passes: pages, scripts, guides, sitemap)
@@ -30,7 +30,7 @@ _Generated 2026-12-21T08:43:08.437Z from ops/state.json. Numbers come only from 
 - repo: pushed 2026-12-08
 
 ## Experiments
-- E1 SEO guides: 19 high-intent pages — Google impressions >= 1,000/week by day 45 — **live (guides published on the site)**
+- E1 SEO guides: 23 high-intent pages (incl. FR/NL/DE, Power Query comparison) — Google impressions >= 1,000/week by day 45 — **live (guides published on the site)**
 - E2 Pricing: $19/mo vs $99 lifetime launch deal — first 10 orders split; switch default if lifetime > 70% — **live, waiting for first orders**
 - E3 Free tier: 2 exports/day, 5 pages — free->paid conversion >= 2% of activated users — **waiting for analytics**
 - E4 Launch posts: HN, r/SideProject, Indie Hackers, PH, directories — visitors, sample-button clicks, first orders within 14 days of first post — **kit ready, waiting for owner (A5)**

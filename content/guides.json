@@ -187,6 +187,19 @@
   ]
  },
  {
+  "slug": "bank-statement-pdf-excel-power-query",
+  "kw": "power query pdf bank statement",
+  "title": "Bank statement PDF into Excel with Power Query: what works and what to fix",
+  "body": [
+   "If you have Excel for Microsoft 365 on Windows, you may already own a free way to pull a bank statement PDF into a spreadsheet: Data > Get Data > From File > From PDF. It runs Power Query on your own computer, so the statement is not uploaded anywhere. It is worth trying before you pay for any converter, including ours.",
+   "How to try it: open a blank workbook, choose Data > Get Data > From File > From PDF, and pick the statement. The Navigator lists what Power Query found: usually one entry per page plus the tables it detected (Table001, Table002 and so on). Select a table and choose Transform Data to clean it up in the Power Query editor, or Load to drop it straight onto a sheet.",
+   "Where it tends to struggle with statements: each page often comes out as a separate table, so you have to append them and remove the repeated header rows; a description that wraps onto a second line can become its own row; debit and credit columns, CR/DR markers or trailing minus signs stay as text until you write steps to turn them into signed numbers; and summary boxes or notices can be picked up as tables. For a one-off statement this is manageable. For a monthly routine you can save the query, but a small layout change at the bank can break it.",
+   "On a Mac the From PDF option has been missing or inconsistent in many Excel versions, so check Data > Get Data on your own install after updating. In Excel 2016 and 2019 without a Microsoft 365 subscription it is not available.",
+   "StatementLocal does the statement-specific part for you, also in the browser and without uploading: it joins all pages into one table, keeps multi-line descriptions together, turns debit/credit columns and CR/DR or S/H markers into one signed amount, and checks the running balance when the statement prints one. You can export CSV, Excel, QIF or OFX. It works with PDFs that contain text; scanned images need OCR first, and Power Query cannot read those either.",
+   "A practical rule: if Power Query gives you a clean table for your bank, use it. If you spend more than a few minutes fixing rows every month, try the free tier here (2 exports a day, up to 5 pages) on the same statement and compare the result before you buy anything."
+  ]
+ },
+ {
   "slug": "releve-bancaire-pdf-en-excel",
   "lang": "fr",
   "kw": "convertir relevé bancaire pdf en excel",

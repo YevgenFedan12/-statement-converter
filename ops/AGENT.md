@@ -16,7 +16,8 @@ Rules: never invent metrics, reviews, testimonials or bank compatibility claims.
 - [ ] When Bankstatemently publishes bsb-006..015 (intermediate/advanced), add them to tests/benchmark and fix what fails (scanned PDFs need OCR: out of scope for now).
 - [ ] Next fixtures: Australian layouts, multi-account statements.
 - [x] Tool guides: YNAB, GnuCash, Wave, Zoho Books, FreshBooks, Numbers, EU statements.
-- [ ] More tool guides: Sage, Quicken (check current import rules first), Excel Power Query.
+- [x] Excel Power Query guide (honest comparison: try the free Excel route first).
+- [ ] More tool guides: Sage, Quicken (check current import rules first).
 - [x] German layouts (DD.MM. dates, S/H markers, Buchungstag/Valuta) in fixtures; locale-aware CSV (';' + decimal comma); FR/NL/DE guides.
 - [ ] Country pages (Canada, Australia, India) once number/date formats are covered by tests.
 - [x] Analytics/Search Console/support e-mail wiring: set values in site.config.json (public, non-secret), build injects them. Waiting for owner values (A6, A7).

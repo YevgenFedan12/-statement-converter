@@ -18,7 +18,7 @@
     "visitors_30d": null,
     "conversion_rate": null,
     "cac_usd": 0,
-    "synced_at": "2026-12-21T08:42:17.844Z",
+    "synced_at": "2026-12-21T19:37:48.527Z",
     "parser_benchmark": "98/99 transactions on Bankstatemently Open Benchmark basic tier (2026-12-09)",
     "mrr_usd": 0,
     "source": "stripe",
@@ -37,7 +37,7 @@
   "experiments": [
     {
       "id": "E1",
-      "name": "SEO guides: 19 high-intent pages",
+      "name": "SEO guides: 23 high-intent pages (incl. FR/NL/DE, Power Query comparison)",
       "metric": "Google impressions >= 1,000/week by day 45",
       "status": "live (guides published on the site)"
     },
