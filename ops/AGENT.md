@@ -14,7 +14,8 @@ Rules: never invent metrics, reviews, testimonials or bank compatibility claims.
 - [x] Trailing-minus amounts + DD-Mon-YY dates (fixed date-regex range bug) — 6 layouts, 250/250 rows.
 - [x] Third-party benchmark (Bankstatemently basic tier, MIT): 0/99 -> 98/99 after multilingual months, currency-tagged and split amounts, year inference, opening balance, stricter headers. In CI.
 - [ ] When Bankstatemently publishes bsb-006..015 (intermediate/advanced), add them to tests/benchmark and fix what fails (scanned PDFs need OCR: out of scope for now).
-- [ ] Next fixtures: Australian layouts, multi-account statements.
+- [x] Australian layout fixture (DD Mon without year, Debit/Credit, "$x CR/DR" balances incl. overdrawn, value-date lines).
+- [ ] Next fixtures: multi-account statements, Canadian (French/English) layouts.
 - [x] Tool guides: YNAB, GnuCash, Wave, Zoho Books, FreshBooks, Numbers, EU statements.
 - [x] Excel Power Query guide (honest comparison: try the free Excel route first).
 - [ ] More tool guides: Sage, Quicken (check current import rules first).

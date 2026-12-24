@@ -10,7 +10,7 @@ Drop a PDF bank or credit card statement and get a clean table you can export as
 
 ## What the parser handles
 - Dates: MM/DD and DD/MM (detected per statement), 31.01.2026, ISO, "31 Jan 2026", month names in English, French, Dutch, German, Spanish, Italian, Portuguese and Polish, and dates without a year (taken from the statement period).
-- Amounts: 1,234.56 · 1.234,56 · 1 234,56, currency symbols or codes, CR/DR and German S/H markers, brackets and trailing minus signs.
+- Amounts: 1,234.56 · 1.234,56 · 1 234,56, currency symbols or codes, CR/DR markers (also on balances, as on Australian statements), German S/H markers, brackets and trailing minus signs.
 - Layouts: separate debit/credit columns, a single signed amount column, running balances (used to check and recover signs), descriptions that wrap onto a second line, credit card statements with two dates per line.
 - CSV export follows the browser's locale: `;` and decimal commas where Excel expects them (DE, FR, NL...).
 - Guides in French, Dutch and German live under `site/guides/` (built from `content/guides.json`).

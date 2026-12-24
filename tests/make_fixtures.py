@@ -154,3 +154,31 @@ def deh(path, n=30):
     c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
 from reportlab.lib.pagesizes import A4
 de("tests/fixture_de.pdf"); deh("tests/fixture_deh.pdf"); print("ok4")
+
+# --- Australian layout: DD Mon dates without year, Debit | Credit | Balance with "$x CR/DR" balances, value-date 2nd line ---
+AU_DESCS=[("Card xx4821","WOOLWORTHS 3311 SYDNEY NS AUS",-1),("Direct Credit 401122","ACME PTY LTD SALARY",1),("Transfer To","SAVINGS ACCOUNT NetBank",-1),
+          ("Card xx4821","OPAL TRANSPORT SYDNEY AUS",-1),("BPAY","ORIGIN ENERGY 123456789",-1),("Direct Debit 223344","TELSTRA CORP",-1),("Card xx4821","COLES 0771 PARRAMATTA AUS",-1)]
+def aud(v): return f"${abs(v):,.2f} " + ("CR" if v>=0 else "DR")
+def au(path, n=34):
+    random.seed(13); c=canvas.Canvas(path,pagesize=A4); exp=[]; y=700; bal=120.00
+    def header():
+        c.setFont("Helvetica",9); c.drawString(40,780,"Example Savings Bank (fictional) - Everyday Account")
+        c.drawString(40,766,"Statement Period 1 Jul 2026 to 31 Jul 2026"); c.setFont("Helvetica-Bold",9)
+        for x,t in [(40,"Date"),(90,"Transaction")]: c.drawString(x,730,t)
+        c.drawRightString(400,730,"Debit"); c.drawRightString(470,730,"Credit"); c.drawRightString(555,730,"Balance"); c.setFont("Helvetica",9)
+    header(); c.drawString(40,712,"01 Jul"); c.drawString(90,712,"OPENING BALANCE"); c.drawRightString(555,712,aud(bal)); y=698
+    for i in range(n):
+        k,who,sign=AU_DESCS[i%len(AU_DESCS)]; day=1+i%30
+        amt=round(random.uniform(1500,2600),2) if sign>0 else -round(random.uniform(8,650),2); bal=round(bal+amt,2)
+        c.drawString(40,y,f"{day:02d} Jul"); c.drawString(90,y,f"{k} {who}")
+        c.drawRightString(400 if amt<0 else 470,y,f"{abs(amt):,.2f}"); c.drawRightString(555,y,aud(bal))
+        d=f"{k} {who}"
+        if k.startswith("Card"):  # value-date line repeats the date: the parser leaves it out of the description on purpose
+            y-=11; c.drawString(90,y,f"Value Date: {day:02d}/07/2026")
+        if k=="BPAY":
+            y-=11; c.drawString(90,y,f"Receipt 00{4100+i}"); d+=f" Receipt 00{4100+i}"
+        exp.append({"date":f"2026-07-{day:02d}","description":d,"amount":amt,"balance":bal}); y-=14
+        if y<80: c.showPage(); y=700; header()
+    c.drawString(40,y-4,"31 Jul"); c.drawString(90,y-4,"CLOSING BALANCE"); c.drawRightString(555,y-4,aud(bal))
+    c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
+au("tests/fixture_au.pdf"); print("ok5")
