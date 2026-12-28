@@ -9,7 +9,7 @@ async function extract(file){
   return pages;
 }
 let fail=0;
-const cases=['us','uk','iso','card','eu','trail','de','deh','au'].map(s=>[s,`tests/fixture_${s}.pdf`,`tests/fixture_${s}.json`]);
+const cases=['us','uk','iso','card','eu','trail','de','deh','au','multi'].map(s=>[s,`tests/fixture_${s}.pdf`,`tests/fixture_${s}.json`]);
 cases.push(['sample','site/sample/sample-statement.pdf','tests/sample_expected.json']);
 for (const [s,f,ef] of cases){
   const exp=JSON.parse(fs.readFileSync(ef));

@@ -182,3 +182,23 @@ def au(path, n=34):
     c.drawString(40,y-4,"31 Jul"); c.drawString(90,y-4,"CLOSING BALANCE"); c.drawRightString(555,y-4,aud(bal))
     c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
 au("tests/fixture_au.pdf"); print("ok5")
+
+# --- Two accounts in one PDF (chequing + savings), each with its own header, opening and closing balance ---
+def multi(path):
+    random.seed(14); c=canvas.Canvas(path,pagesize=letter); exp=[]; y=740
+    c.setFont("Helvetica",9); c.drawString(40,770,"Example Credit Union (fictional) - Combined Statement, December 2026")
+    for name,bal,n,per_dep in [("Chequing Account ****1234",1840.25,22,0.2),("Savings Account ****5678",6200.00,8,0.5)]:
+        c.setFont("Helvetica-Bold",10); c.drawString(40,y,name); y-=18; c.setFont("Helvetica-Bold",9)
+        for x,t in [(40,"Date"),(110,"Description")]: c.drawString(x,y,t)
+        for x,t in [(400,"Withdrawals"),(480,"Deposits"),(560,"Balance")]: c.drawRightString(x,y,t)
+        c.setFont("Helvetica",9); y-=16; c.drawString(110,y,"Opening balance"); c.drawRightString(560,y,f"{bal:,.2f}"); y-=14
+        for i in range(n):
+            day=1+i*28//n; d=random.choice(DESCS) if "Chequing" in name else random.choice(["INTEREST PAYMENT","TRANSFER FROM CHEQUING","TRANSFER TO CHEQUING"])
+            amt=round(random.uniform(10,500),2)*(1 if random.random()<per_dep else -1); bal=round(bal+amt,2)
+            c.drawString(40,y,f"Dec {day:02d}"); c.drawString(110,y,d)
+            c.drawRightString(400 if amt<0 else 480,y,f"{abs(amt):,.2f}"); c.drawRightString(560,y,f"{bal:,.2f}")
+            exp.append({"date":f"2026-12-{day:02d}","description":d,"amount":amt,"balance":bal}); y-=14
+            if y<80: c.showPage(); y=740
+        c.drawString(110,y,"Closing balance"); c.drawRightString(560,y,f"{bal:,.2f}"); y-=34
+    c.save(); json.dump(exp,open(path.replace(".pdf",".json"),"w"),indent=1)
+multi("tests/fixture_multi.pdf"); print("ok6")
