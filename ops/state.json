@@ -87,5 +87,7 @@
     "day_30": "first real visitors and feedback from launch posts; parser works on their statements",
     "day_60": "Google impressions growing; first sale",
     "day_90": "no sales and flat impressions -> stop or pivot (Claude reports honestly)"
-  }
+  },
+  "owner_reminders_paused_until": "2027-01-07",
+  "owner_reminders_note": "Owner said 2026-12-24: A6/A7 after the holidays. Scheduled runs keep working but do not repeat the owner-action block before this date; first run on/after it asks once for A6+A7."
 }
