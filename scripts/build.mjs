@@ -55,7 +55,8 @@ for (const f of walk('site')) {
   h = h.replace(/<!--sl:head-->[\s\S]*?<!--\/sl:head-->/, `<!--sl:head-->${f === 'site/index.html' ? head : ''}<!--/sl:head-->`)
        .replace(/<!--sl:body-->[\s\S]*?<!--\/sl:body-->/, `<!--sl:body-->${body}<!--/sl:body-->`)
        .replace(/<!--sl:analytics-->[\s\S]*?<!--\/sl:analytics-->/, `<!--sl:analytics-->${ANALYTICS_NOTE}<!--/sl:analytics-->`)
-       .replace(/<!--sl:support-->[\s\S]*?<!--\/sl:support-->/g, `<!--sl:support-->${support}<!--/sl:support-->`);
+       .replace(/<!--sl:support-->[\s\S]*?<!--\/sl:support-->/g, `<!--sl:support-->${support}<!--/sl:support-->`)
+       .replace(/© 20\d\d\b/g, `© ${new Date().getUTCFullYear()}`); // footer year follows the daily rebuild
   fs.writeFileSync(f, h);
 }
 console.log(`built ${guides.length} guides, ${urls.length} urls for ${SITE_URL}`);
